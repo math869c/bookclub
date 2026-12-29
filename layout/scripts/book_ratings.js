@@ -35,7 +35,7 @@
 
   function formatAverage(book, digits = 1) {
     const value = average(book);
-    return value === null ? 'Ingen ratings' : `${value.toFixed(digits)}/10`;
+    return value === null ? 'Ingen ratings' : `${value.toFixed(digits)}/30`;
   }
 
   global.BookRatings = Object.freeze({

@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </figure>
             <div class="txtwrap">
               <h6 class="heading">${book.title}</h6>
-              <p><strong>Gns. rating:</strong> ${book.averageRating.toFixed(2)}/10</p>
+              <p><strong>Gns. rating:</strong> ${book.averageRating.toFixed(2)}/30</p>
             </div>
           </article>
         `;

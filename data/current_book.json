@@ -1,9 +1,9 @@
 [
     {
-        "title": "Hamnet",
-        "author": "Maggie O'Farrell",
-        "image": "images/demo/books/hamnet.jpg",
-        "picked_by": "Nikolaj",
+        "title": "Appelsinpigen",
+        "author": "Jostein Gaarder",
+        "image": "images/demo/books/appelsinpigen.jpg",
+        "picked_by": "Mathias",
         "ratings": [
             0,
             0,
@@ -18,6 +18,6 @@
             "--- Mathias ---",
             "--- Oliver ---"
         ],
-        "html_link": "hamnet.html"
+        "html_link": "appelsinpigen.html"
     }
 ]

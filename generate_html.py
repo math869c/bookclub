@@ -11,7 +11,7 @@ output_folder = os.path.join(os.path.dirname(__file__), "books_html")
 os.makedirs(output_folder, exist_ok=True)
 
 # Used only for older data that does not yet contain an explicit reviewer list
-DEFAULT_REVIEWERS = ["Nikolaj", "Toke", "Marius", "Mathias"]
+DEFAULT_REVIEWERS = ["Nikolaj", "Toke", "Marius", "Mathias", "Oliver"]
 
 # Book HTML template
 book_template = """<!DOCTYPE html>
@@ -78,7 +78,7 @@ book_template = """<!DOCTYPE html>
                 </figure>
                 <div class="txtwrap">
                     <p><strong>Forfatter:</strong> {BOOK_AUTHOR}</p>
-                    <p><strong>Gns. rating:</strong> {AVG_RATING}/10</p>
+                    <p><strong>Gns. rating:</strong> {AVG_RATING}/30</p>
                     <h3>Kommentarer</h3>
                     <ul>
                         {COMMENTS_LIST}
@@ -200,7 +200,7 @@ for book in books:
     comments_list = "\n                        ".join(
         (
             f"<li><strong>{escape(review['reviewer'])}:</strong> "
-            f"{review['rating']}/10"
+            f"{review['rating']}/30"
             + (f" – {escape(review['comment'])}" if review["comment"] else "")
             + "</li>"
         )

@@ -1,146 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<!--
+Template Name: Pedggie
+Author: <a href="http://www.os-templates.com/">OS Templates</a>
+Author URI: http://www.os-templates.com/
+Licence: Free to use under our free template licence terms
+Licence URI: http://www.os-templates.com/template-terms
+-->
+<!-- Genereret af generate_html.py. Redigér data/ eller templates/. -->
+<html lang="da">
 <head>
-    <meta charset="UTF-8">
-    <title>A Brief History of Time</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../layout/styles/layout.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Brief History of Time · Bogklubben</title>
+  <link rel="stylesheet" href="../layout/styles/layout.css">
+  
 </head>
-
-<body>
-<!-- ################################################################################################ -->
-<!-- ################################################################################################ -->
-<!-- ################################################################################################ -->
-<div class="wrapper row2">
-        <nav id="mainav" class="hoc clear">
-            <button class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-menu">
-                Oversigt
-            </button>
-            <!-- ################################################################################################ -->
-            <ul class="clear" id="main-menu">
-                <li class="active"><a href="../index.html">Forside</a></li>
-                <li><a href="../books.html">Vores Bøger</a></li>
-                <li class="has-submenu">
-                    <button type="button" class="submenu-toggle" aria-expanded="false">
-                        Yndlings Bøger
-                    </button>
-                    <ul class="submenu">
-                        <li><a href="../books/de_bedste.html">Højeste Ratings</a></li>
-                        <li><a href="../books/nikolajs_yndlings.html">Nikolaj</a></li>
-                        <li><a href="../books/Tokes_yndlings.html">Toke</a></li>
-                        <li><a href="../books/Marius_yndlings.html">Marius</a></li>
-                        <li><a href="../books/Mathias_yndlings.html">Mathias</a></li>
-                        <li><a href="../books/Olivers_yndlings.html">Oliver</a></li>
-                    </ul>
-                </li>
-                <li class="has-submenu">
-                    <button type="button" class="submenu-toggle" aria-expanded="false">
-                        Bøger Valgt Af
-                    </button>
-                    <ul class="submenu">
-                        <li><a href="../personer/Nikolaj.html">Nikolaj</a></li>
-                        <li><a href="../personer/Toke.html">Toke</a></li>
-                        <li><a href="../personer/Marius.html">Marius</a></li>
-                        <li><a href="../personer/Mathias.html">Mathias</a></li>
-                        <li><a href="../personer/Oliver.html">Oliver</a></li>
-                    </ul>
-                </li>
-            </ul>
-            <!-- ################################################################################################ -->
-        </nav>
-</div>
-
-
+<body id="top">
+  <a class="skip" href="#indhold">Gå til indhold</a>
+  <div class="wrapper row2">
+    <nav id="mainav" class="hoc clear" aria-label="Hovedmenu">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-menu">Oversigt</button>
+      <ul class="clear" id="main-menu">
+        <li><a href="../index.html">Forside</a></li>
+        <li class="active"><a href="../books.html">Vores bøger</a></li>
+        <li class="has-submenu">
+          <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="menu-favourite">Yndlingsbøger</button>
+          <ul id="menu-favourite" class="submenu">
+            <li><a href="../books/de_bedste.html">Bedst bedømte</a></li>
+            <li><a href="../books/nikolajs_yndlings.html">Nikolaj</a></li>
+            <li><a href="../books/Tokes_yndlings.html">Toke</a></li>
+            <li><a href="../books/Marius_yndlings.html">Marius</a></li>
+            <li><a href="../books/Mathias_yndlings.html">Mathias</a></li>
+            <li><a href="../books/Olivers_yndlings.html">Oliver</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="menu-chosen">Bøger valgt af</button>
+          <ul id="menu-chosen" class="submenu">
+            <li><a href="../personer/Nikolaj.html">Nikolaj</a></li>
+            <li><a href="../personer/Toke.html">Toke</a></li>
+            <li><a href="../personer/Marius.html">Marius</a></li>
+            <li><a href="../personer/Mathias.html">Mathias</a></li>
+            <li><a href="../personer/Oliver.html">Oliver</a></li>
+          </ul>
+        </li>
+        <li><a href="../statistik.html">Statistik</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main id="indhold">
     <div class="wrapper row4">
-        <div class="hoc container clear">
-            <h2 class="center">A Brief History of Time</h2>
-            <article class="book-detail">
-                <figure>
-                    <img src="../images/demo/books/brief_history_of_time.jpg" alt="A Brief History of Time" class="uniform-book-image">
-                    <figcaption><a href="#">By Stephen Hawking</a></figcaption>
-                </figure>
-                <div class="txtwrap">
-                    <p><strong>Forfatter:</strong> Stephen Hawking</p>
-                    <p><strong>Gns. rating:</strong> 21.3/30</p>
-                    <h3>Kommentarer</h3>
-                    <ul>
-                        <li><strong>Nikolaj:</strong> 12/30 – --- Nikolaj ---</li>
-                        <li><strong>Toke:</strong> 24/30 – --- Toke ---</li>
-                        <li><strong>Marius:</strong> 15/30 – --- Marius ---</li>
-                        <li><strong>Mathias:</strong> 27/30 – Læs et kapitel, gå en tur uden musik, og så lad fantasien løbe fri om fysik og de store spørgsmål</li>
-                        <li><strong>Oliver:</strong> 28.5/30</li>
-                    </ul>
-                </div>
-            </article>
-            <p><a href="../books.html">⬅ Tilbage til bøger</a></p>
-        </div>
+      <div class="hoc container clear book-page">
+        <h1 class="center page-heading">A Brief History of Time</h1>
+        <article class="book-detail">
+          <figure>
+            <img src="../images/medium/67c9ac9fd9c9768f.webp" alt="Omslag til A Brief History of Time" class="uniform-book-image">
+            <figcaption class="book-links">
+              <a href="https://www.saxo.com/dk/brief-history-of-time-a-from-big-bang-to-black-holes-pb_stephen-hawking_paperback_9780857501004" target="_blank" rel="noopener noreferrer"><i class="fa fa-shopping-bag" aria-hidden="true"></i>Køb hos Saxo<i class="fa fa-external-link" aria-hidden="true"></i></a>
+              <a href="https://www.goodreads.com/book/show/17354.A_Brief_History_of_Time" target="_blank" rel="noopener noreferrer"><i class="fa fa-book" aria-hidden="true"></i>Goodreads<i class="fa fa-external-link" aria-hidden="true"></i></a>
+            </figcaption>
+          </figure>
+          <div class="txtwrap">
+            <p><strong>Forfatter</strong> Stephen Hawking</p>
+            <p><strong>Valgt af</strong> <a href="../personer/Mathias.html">Mathias</a></p>
+            <p><strong>Gennemsnit</strong> 21,30/30</p>
+            <h2>Vores bedømmelser</h2>
+    <ul class="reviews nospace">
+    <li><a href="../books/nikolajs_yndlings.html">Nikolaj</a><span>12/30</span></li>
+    <li><a href="../books/Tokes_yndlings.html">Toke</a><span>24/30</span></li>
+    <li><a href="../books/Marius_yndlings.html">Marius</a><span>15/30</span></li>
+    <li><a href="../books/Mathias_yndlings.html">Mathias</a><span>27/30</span><p>Læs et kapitel, gå en tur uden musik, og så lad fantasien løbe fri om fysik og de store spørgsmål</p></li>
+    <li><a href="../books/Olivers_yndlings.html">Oliver</a><span>28,5/30</span></li>
+    </ul>
+          </div>
+        </article>
+        <p class="back-link"><a href="../books.html">Tilbage til vores bøger</a></p>
+      </div>
     </div>
-
-    <div class="wrapper row5">
-        <div id="copyright" class="hoc clear">
-            <p class="fl_left">Copyright &copy; 2025 - All Rights Reserved - Pedggie</p>
-        </div>
+  </main>
+  <footer class="wrapper row5">
+    <div id="copyright" class="hoc clear">
+      <p class="fl_left">Copyright &copy; 2015 - All Rights Reserved - <a href="../index.html">Bogklubben</a></p>
+      <p class="fl_right">Template by <a href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
     </div>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const button = document.querySelector(".mobile-nav-toggle");
-        const menu = document.querySelector("#main-menu");
-
-        if (!button || !menu) return;
-
-        function closeAllSubmenus() {
-          menu.querySelectorAll(".submenu-open").forEach(function (item) {
-            item.classList.remove("submenu-open");
-          });
-
-          menu.querySelectorAll(".submenu-toggle").forEach(function (toggle) {
-            toggle.setAttribute("aria-expanded", "false");
-          });
-        }
-
-        function closeMenu() {
-          menu.classList.remove("is-open");
-          button.setAttribute("aria-expanded", "false");
-          closeAllSubmenus();
-        }
-
-        function openMenu() {
-          menu.classList.add("is-open");
-          button.setAttribute("aria-expanded", "true");
-        }
-
-        button.addEventListener("click", function () {
-          if (menu.classList.contains("is-open")) {
-            closeMenu();
-          } else {
-            openMenu();
-          }
-        });
-
-        menu.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            closeMenu();
-          });
-        });
-
-        menu.querySelectorAll(".submenu-toggle").forEach(function (toggle) {
-          toggle.addEventListener("click", function (e) {
-            e.preventDefault();
-
-            const parent = toggle.closest(".has-submenu");
-            const isOpen = parent.classList.contains("submenu-open");
-
-            closeAllSubmenus();
-
-            if (!isOpen) {
-              parent.classList.add("submenu-open");
-              toggle.setAttribute("aria-expanded", "true");
-            }
-          });
-        });
-      });
-    </script>
-
+  </footer>
+  <a id="backtotop" href="#top" aria-label="Til toppen"><i class="fa fa-chevron-up" aria-hidden="true"></i></a>
+  <script src="../layout/scripts/site.js"></script>
+  
 </body>
 </html>

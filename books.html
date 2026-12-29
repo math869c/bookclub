@@ -1,188 +1,266 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<!--
+Template Name: Pedggie
+Author: <a href="http://www.os-templates.com/">OS Templates</a>
+Author URI: http://www.os-templates.com/
+Licence: Free to use under our free template licence terms
+Licence URI: http://www.os-templates.com/template-terms
+-->
+<!-- Genereret af generate_html.py. Redigér data/ eller templates/. -->
+<html lang="da">
 <head>
-    <meta charset="UTF-8">
-    <title>Bøger vi har læst</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="layout/styles/layout.css" rel="stylesheet">
-    <style>
-        .full_width {
-            display: block;
-            width: 100%;
-            max-width: 600px;
-            /* Keeps it readable */
-            margin: 0 auto 30px;
-            /* Center and add spacing */
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bøger vi har læst · Bogklubben</title>
+  <link rel="stylesheet" href="layout/styles/layout.css">
+  
 </head>
-
-<body>
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <div class="wrapper row2">
-        <nav id="mainav" class="hoc clear">
-            <button class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-menu">
-                Oversigt
-            </button>
-            <!-- ################################################################################################ -->
-            <ul class="clear" id="main-menu">
-                <li class="active"><a href="index.html">Forside</a></li>
-                <li><a href="books.html">Vores Bøger</a></li>
-                <li class="has-submenu">
-                    <button type="button" class="submenu-toggle" aria-expanded="false">
-                        Yndlings Bøger
-                    </button>
-                    <ul class="submenu">
-                        <li><a href="books/de_bedste.html">Højeste Ratings</a></li>
-                        <li><a href="books/nikolajs_yndlings.html">Nikolaj</a></li>
-                        <li><a href="books/Tokes_yndlings.html">Toke</a></li>
-                        <li><a href="books/Marius_yndlings.html">Marius</a></li>
-                        <li><a href="books/Mathias_yndlings.html">Mathias</a></li>
-                        <li><a href="books/Olivers_yndlings.html">Oliver</a></li>
-                    </ul>
-                </li>
-                <li class="has-submenu">
-                    <button type="button" class="submenu-toggle" aria-expanded="false">
-                        Bøger Valgt Af
-                    </button>
-                    <ul class="submenu">
-                        <li><a href="personer/Nikolaj.html">Nikolaj</a></li>
-                        <li><a href="personer/Toke.html">Toke</a></li>
-                        <li><a href="personer/Marius.html">Marius</a></li>
-                        <li><a href="personer/Mathias.html">Mathias</a></li>
-                        <li><a href="personer/Oliver.html">Oliver</a></li>
-                    </ul>
-                </li>
-            </ul>
-            <!-- ################################################################################################ -->
-        </nav>
-    </div>
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-
-    <!-- Book List Section -->
+<body id="top">
+  <a class="skip" href="#indhold">Gå til indhold</a>
+  <div class="wrapper row2">
+    <nav id="mainav" class="hoc clear" aria-label="Hovedmenu">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-menu">Oversigt</button>
+      <ul class="clear" id="main-menu">
+        <li><a href="index.html">Forside</a></li>
+        <li class="active"><a href="books.html" aria-current="page">Vores bøger</a></li>
+        <li class="has-submenu">
+          <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="menu-favourite">Yndlingsbøger</button>
+          <ul id="menu-favourite" class="submenu">
+            <li><a href="books/de_bedste.html">Bedst bedømte</a></li>
+            <li><a href="books/nikolajs_yndlings.html">Nikolaj</a></li>
+            <li><a href="books/Tokes_yndlings.html">Toke</a></li>
+            <li><a href="books/Marius_yndlings.html">Marius</a></li>
+            <li><a href="books/Mathias_yndlings.html">Mathias</a></li>
+            <li><a href="books/Olivers_yndlings.html">Oliver</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="menu-chosen">Bøger valgt af</button>
+          <ul id="menu-chosen" class="submenu">
+            <li><a href="personer/Nikolaj.html">Nikolaj</a></li>
+            <li><a href="personer/Toke.html">Toke</a></li>
+            <li><a href="personer/Marius.html">Marius</a></li>
+            <li><a href="personer/Mathias.html">Mathias</a></li>
+            <li><a href="personer/Oliver.html">Oliver</a></li>
+          </ul>
+        </li>
+        <li><a href="statistik.html">Statistik</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main id="indhold">
     <div class="wrapper row4">
-        <div class="hoc container clear">
-            <h2 class="center btmspace-80">Bøger vi har læst</h2>
-            <ul id="book-list" class="book-grid nospace elements">
-                <!-- Books load here -->
-            </ul>
-            <div class="clear"></div>
-        </div>
+      <div class="hoc container clear">
+        <h1 class="center page-heading">Bøger vi har læst</h1>
+        <ul id="book-list" class="book-grid nospace elements">
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/tuesdays_with_morrie.html">
+                <figure>
+                  <img src="images/medium/930c938df47cac9e.webp" alt="" class="uniform-book-image" loading="eager" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">Tuesdays with Morrie</h2>
+                  <p><strong>Gennemsnit</strong> 20,80/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/brave_new_world.html">
+                <figure>
+                  <img src="images/medium/121942a7f25b6657.webp" alt="" class="uniform-book-image" loading="eager" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">Brave New World</h2>
+                  <p><strong>Gennemsnit</strong> 19,60/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/hamnet.html">
+                <figure>
+                  <img src="images/medium/202bad09e027370d.webp" alt="" class="uniform-book-image" loading="eager" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">Hamnet</h2>
+                  <p><strong>Gennemsnit</strong> 14,10/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/top_five_regrets_of_dying_people.html">
+                <figure>
+                  <img src="images/medium/1fc4ea971fb953f0.webp" alt="" class="uniform-book-image" loading="lazy" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">Top Five Regrets of the Dying</h2>
+                  <p><strong>Gennemsnit</strong> 19,80/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/a_brief_history_of_time.html">
+                <figure>
+                  <img src="images/medium/67c9ac9fd9c9768f.webp" alt="" class="uniform-book-image" loading="lazy" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">A Brief History of Time</h2>
+                  <p><strong>Gennemsnit</strong> 21,30/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/the_book_of_illusions.html">
+                <figure>
+                  <img src="images/medium/7f46388af221e0e5.webp" alt="" class="uniform-book-image" loading="lazy" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">The Book of Illusions</h2>
+                  <p><strong>Gennemsnit</strong> 21,75/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/ddevaskeren.html">
+                <figure>
+                  <img src="images/medium/4296a9e8b2e57080.webp" alt="" class="uniform-book-image" loading="lazy" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">Dødevaskeren</h2>
+                  <p><strong>Gennemsnit</strong> 21,75/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/all_boys_arent_blue.html">
+                <figure>
+                  <img src="images/medium/635e6bdcdf93a84e.webp" alt="" class="uniform-book-image" loading="lazy" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">All Boys Aren&#x27;t Blue</h2>
+                  <p><strong>Gennemsnit</strong> 18,00/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/underskud.html">
+                <figure>
+                  <img src="images/medium/ebe0fc747e51a6b0.webp" alt="" class="uniform-book-image" loading="lazy" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">Underskud</h2>
+                  <p><strong>Gennemsnit</strong> 10,50/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/power_and_progress.html">
+                <figure>
+                  <img src="images/medium/0fb4ed0d4c6b33eb.webp" alt="" class="uniform-book-image" loading="lazy" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">Power and Progress</h2>
+                  <p><strong>Gennemsnit</strong> 13,13/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/educated.html">
+                <figure>
+                  <img src="images/medium/677d1f11b1a73ac3.webp" alt="" class="uniform-book-image" loading="lazy" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">Educated</h2>
+                  <p><strong>Gennemsnit</strong> 21,38/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/supertrends.html">
+                <figure>
+                  <img src="images/medium/ba927df52804ee48.webp" alt="" class="uniform-book-image" loading="lazy" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">Supertrends</h2>
+                  <p><strong>Gennemsnit</strong> 15,00/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/mans_search_for_meaning.html">
+                <figure>
+                  <img src="images/medium/61799bb853ada656.webp" alt="" class="uniform-book-image" loading="lazy" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">Man&#x27;s Search for Meaning</h2>
+                  <p><strong>Gennemsnit</strong> 20,63/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="full_width">
+            <article class="book-card">
+              <a class="book-link" href="books_html/kldermennesket.html">
+                <figure>
+                  <img src="images/medium/1ba18c22cad683b5.webp" alt="" class="uniform-book-image" loading="lazy" decoding="async">
+                  <figcaption aria-hidden="true">Se bogen</figcaption>
+                </figure>
+                <div class="txtwrap">
+                  <h2 class="heading">Kældermennesket</h2>
+                  <p><strong>Gennemsnit</strong> 16,50/30</p>
+                </div>
+              </a>
+            </article>
+          </li>
+        </ul>
+      </div>
     </div>
-
-    <!-- Footer -->
-    <div class="wrapper row5">
-        <div id="copyright" class="hoc clear">
-            <p class="fl_left">Copyright &copy; 2025 - All Rights Reserved - Pedggie</p>
-        </div>
+  </main>
+  <footer class="wrapper row5">
+    <div id="copyright" class="hoc clear">
+      <p class="fl_left">Copyright &copy; 2015 - All Rights Reserved - <a href="index.html">Bogklubben</a></p>
+      <p class="fl_right">Template by <a href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
     </div>
-
-    <!-- JS: Load books.json and render -->
-    <script src="layout/scripts/book_ratings.js"></script>
-    <script>
-        fetch('data/books.json')
-            .then(res => res.json())
-            .then(books => {
-                const container = document.getElementById('book-list');
-
-                books.forEach(book => {
-                    const average = BookRatings.average(book);
-                    if (average === null) return;
-
-                    const li = document.createElement('li');
-                    li.className = 'full_width';
-
-                    li.innerHTML = `
-                    <article class="book-card">
-                        <figure>
-                        <img src="${book.image}" alt="${book.title}" class="uniform-book-image">
-                        <figcaption><a href="books_html/${book.html_link}">${book.title} &raquo;</a></figcaption>
-                        </figure>
-                        <div class="txtwrap">
-                        <h6 class="heading">${book.title}</h6>
-                        <p><strong>Gns. rating:</strong> ${average.toFixed(1)}/30</p>
-                        </div>
-                    </article>
-                    `;
-
-                    container.appendChild(li);
-                });
-            })
-            .catch(error => console.error('Kunne ikke hente bøger:', error));
-    </script>
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
-
-    <script src="layout/scripts/jquery.min.js"></script>
-    <script src="layout/scripts/jquery.backtotop.js"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const button = document.querySelector(".mobile-nav-toggle");
-            const menu = document.querySelector("#main-menu");
-
-            if (!button || !menu) return;
-
-            function closeAllSubmenus() {
-                menu.querySelectorAll(".submenu-open").forEach(function (item) {
-                    item.classList.remove("submenu-open");
-                });
-
-                menu.querySelectorAll(".submenu-toggle").forEach(function (toggle) {
-                    toggle.setAttribute("aria-expanded", "false");
-                });
-            }
-
-            function closeMenu() {
-                menu.classList.remove("is-open");
-                button.setAttribute("aria-expanded", "false");
-                closeAllSubmenus();
-            }
-
-            function openMenu() {
-                menu.classList.add("is-open");
-                button.setAttribute("aria-expanded", "true");
-            }
-
-            button.addEventListener("click", function () {
-                if (menu.classList.contains("is-open")) {
-                    closeMenu();
-                } else {
-                    openMenu();
-                }
-            });
-
-            // Close menu when a normal link is clicked
-            menu.querySelectorAll("a").forEach(function (link) {
-                link.addEventListener("click", function () {
-                    closeMenu();
-                });
-            });
-
-            // Optional: if you have submenu buttons, only one stays open at a time
-            menu.querySelectorAll(".submenu-toggle").forEach(function (toggle) {
-                toggle.addEventListener("click", function (e) {
-                    e.preventDefault();
-
-                    const parent = toggle.closest(".has-submenu");
-                    const isOpen = parent.classList.contains("submenu-open");
-
-                    closeAllSubmenus();
-
-                    if (!isOpen) {
-                        parent.classList.add("submenu-open");
-                        toggle.setAttribute("aria-expanded", "true");
-                    }
-                });
-            });
-        });
-    </script>
+  </footer>
+  <a id="backtotop" href="#top" aria-label="Til toppen"><i class="fa fa-chevron-up" aria-hidden="true"></i></a>
+  <script src="layout/scripts/site.js"></script>
+  
 </body>
-
 </html>

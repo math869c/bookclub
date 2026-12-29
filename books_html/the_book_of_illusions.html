@@ -1,145 +1,90 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<!--
+Template Name: Pedggie
+Author: <a href="http://www.os-templates.com/">OS Templates</a>
+Author URI: http://www.os-templates.com/
+Licence: Free to use under our free template licence terms
+Licence URI: http://www.os-templates.com/template-terms
+-->
+<!-- Genereret af generate_html.py. Redigér data/ eller templates/. -->
+<html lang="da">
 <head>
-    <meta charset="UTF-8">
-    <title>The book of Illusions</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../layout/styles/layout.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Book of Illusions · Bogklubben</title>
+  <link rel="stylesheet" href="../layout/styles/layout.css">
+  
 </head>
-
-<body>
-<!-- ################################################################################################ -->
-<!-- ################################################################################################ -->
-<!-- ################################################################################################ -->
-<div class="wrapper row2">
-        <nav id="mainav" class="hoc clear">
-            <button class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-menu">
-                Oversigt
-            </button>
-            <!-- ################################################################################################ -->
-            <ul class="clear" id="main-menu">
-                <li class="active"><a href="../index.html">Forside</a></li>
-                <li><a href="../books.html">Vores Bøger</a></li>
-                <li class="has-submenu">
-                    <button type="button" class="submenu-toggle" aria-expanded="false">
-                        Yndlings Bøger
-                    </button>
-                    <ul class="submenu">
-                        <li><a href="../books/de_bedste.html">Højeste Ratings</a></li>
-                        <li><a href="../books/nikolajs_yndlings.html">Nikolaj</a></li>
-                        <li><a href="../books/Tokes_yndlings.html">Toke</a></li>
-                        <li><a href="../books/Marius_yndlings.html">Marius</a></li>
-                        <li><a href="../books/Mathias_yndlings.html">Mathias</a></li>
-                        <li><a href="../books/Olivers_yndlings.html">Oliver</a></li>
-                    </ul>
-                </li>
-                <li class="has-submenu">
-                    <button type="button" class="submenu-toggle" aria-expanded="false">
-                        Bøger Valgt Af
-                    </button>
-                    <ul class="submenu">
-                        <li><a href="../personer/Nikolaj.html">Nikolaj</a></li>
-                        <li><a href="../personer/Toke.html">Toke</a></li>
-                        <li><a href="../personer/Marius.html">Marius</a></li>
-                        <li><a href="../personer/Mathias.html">Mathias</a></li>
-                        <li><a href="../personer/Oliver.html">Oliver</a></li>
-                    </ul>
-                </li>
-            </ul>
-            <!-- ################################################################################################ -->
-        </nav>
-</div>
-
-
+<body id="top">
+  <a class="skip" href="#indhold">Gå til indhold</a>
+  <div class="wrapper row2">
+    <nav id="mainav" class="hoc clear" aria-label="Hovedmenu">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-menu">Oversigt</button>
+      <ul class="clear" id="main-menu">
+        <li><a href="../index.html">Forside</a></li>
+        <li class="active"><a href="../books.html">Vores bøger</a></li>
+        <li class="has-submenu">
+          <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="menu-favourite">Yndlingsbøger</button>
+          <ul id="menu-favourite" class="submenu">
+            <li><a href="../books/de_bedste.html">Bedst bedømte</a></li>
+            <li><a href="../books/nikolajs_yndlings.html">Nikolaj</a></li>
+            <li><a href="../books/Tokes_yndlings.html">Toke</a></li>
+            <li><a href="../books/Marius_yndlings.html">Marius</a></li>
+            <li><a href="../books/Mathias_yndlings.html">Mathias</a></li>
+            <li><a href="../books/Olivers_yndlings.html">Oliver</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="menu-chosen">Bøger valgt af</button>
+          <ul id="menu-chosen" class="submenu">
+            <li><a href="../personer/Nikolaj.html">Nikolaj</a></li>
+            <li><a href="../personer/Toke.html">Toke</a></li>
+            <li><a href="../personer/Marius.html">Marius</a></li>
+            <li><a href="../personer/Mathias.html">Mathias</a></li>
+            <li><a href="../personer/Oliver.html">Oliver</a></li>
+          </ul>
+        </li>
+        <li><a href="../statistik.html">Statistik</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main id="indhold">
     <div class="wrapper row4">
-        <div class="hoc container clear">
-            <h2 class="center">The book of Illusions</h2>
-            <article class="book-detail">
-                <figure>
-                    <img src="../images/demo/books/book_of_illusions.jpg" alt="The book of Illusions" class="uniform-book-image">
-                    <figcaption><a href="#">By Paul Auster</a></figcaption>
-                </figure>
-                <div class="txtwrap">
-                    <p><strong>Forfatter:</strong> Paul Auster</p>
-                    <p><strong>Gns. rating:</strong> 21.8/30</p>
-                    <h3>Kommentarer</h3>
-                    <ul>
-                        <li><strong>Nikolaj:</strong> 22.5/30 – Nemt læselig og samtidig yderst interessant bog med dybde og grundlag til eftertænksomhed</li>
-                        <li><strong>Toke:</strong> 18/30 – Unik forfatter, utrolig velskrevet men kræver lidt tilvænning</li>
-                        <li><strong>Marius:</strong> 22.5/30 – Meget tankevækkende, men for arbitrær historie</li>
-                        <li><strong>Mathias:</strong> 24/30 – Page-turner med masser af dybde og en smule mystik</li>
-                    </ul>
-                </div>
-            </article>
-            <p><a href="../books.html">⬅ Tilbage til bøger</a></p>
-        </div>
+      <div class="hoc container clear book-page">
+        <h1 class="center page-heading">The Book of Illusions</h1>
+        <article class="book-detail">
+          <figure>
+            <img src="../images/medium/7f46388af221e0e5.webp" alt="Omslag til The Book of Illusions" class="uniform-book-image">
+            <figcaption class="book-links">
+              <a href="https://www.saxo.com/dk/auster-p-book-of-illusions_paperback_9780571276639" target="_blank" rel="noopener noreferrer"><i class="fa fa-shopping-bag" aria-hidden="true"></i>Køb hos Saxo<i class="fa fa-external-link" aria-hidden="true"></i></a>
+              <a href="https://www.goodreads.com/book/show/50618.The_Book_of_Illusions" target="_blank" rel="noopener noreferrer"><i class="fa fa-book" aria-hidden="true"></i>Goodreads<i class="fa fa-external-link" aria-hidden="true"></i></a>
+            </figcaption>
+          </figure>
+          <div class="txtwrap">
+            <p><strong>Forfatter</strong> Paul Auster</p>
+            <p><strong>Valgt af</strong> <a href="../personer/Marius.html">Marius</a></p>
+            <p><strong>Gennemsnit</strong> 21,75/30</p>
+            <h2>Vores bedømmelser</h2>
+    <ul class="reviews nospace">
+    <li><a href="../books/nikolajs_yndlings.html">Nikolaj</a><span>22,5/30</span><p>Nemt læselig og samtidig yderst interessant bog med dybde og grundlag til eftertænksomhed</p></li>
+    <li><a href="../books/Tokes_yndlings.html">Toke</a><span>18/30</span><p>Unik forfatter, utrolig velskrevet men kræver lidt tilvænning</p></li>
+    <li><a href="../books/Marius_yndlings.html">Marius</a><span>22,5/30</span><p>Meget tankevækkende, men for arbitrær historie</p></li>
+    <li><a href="../books/Mathias_yndlings.html">Mathias</a><span>24/30</span><p>Page-turner med masser af dybde og en smule mystik</p></li>
+    </ul>
+          </div>
+        </article>
+        <p class="back-link"><a href="../books.html">Tilbage til vores bøger</a></p>
+      </div>
     </div>
-
-    <div class="wrapper row5">
-        <div id="copyright" class="hoc clear">
-            <p class="fl_left">Copyright &copy; 2025 - All Rights Reserved - Pedggie</p>
-        </div>
+  </main>
+  <footer class="wrapper row5">
+    <div id="copyright" class="hoc clear">
+      <p class="fl_left">Copyright &copy; 2015 - All Rights Reserved - <a href="../index.html">Bogklubben</a></p>
+      <p class="fl_right">Template by <a href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
     </div>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const button = document.querySelector(".mobile-nav-toggle");
-        const menu = document.querySelector("#main-menu");
-
-        if (!button || !menu) return;
-
-        function closeAllSubmenus() {
-          menu.querySelectorAll(".submenu-open").forEach(function (item) {
-            item.classList.remove("submenu-open");
-          });
-
-          menu.querySelectorAll(".submenu-toggle").forEach(function (toggle) {
-            toggle.setAttribute("aria-expanded", "false");
-          });
-        }
-
-        function closeMenu() {
-          menu.classList.remove("is-open");
-          button.setAttribute("aria-expanded", "false");
-          closeAllSubmenus();
-        }
-
-        function openMenu() {
-          menu.classList.add("is-open");
-          button.setAttribute("aria-expanded", "true");
-        }
-
-        button.addEventListener("click", function () {
-          if (menu.classList.contains("is-open")) {
-            closeMenu();
-          } else {
-            openMenu();
-          }
-        });
-
-        menu.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            closeMenu();
-          });
-        });
-
-        menu.querySelectorAll(".submenu-toggle").forEach(function (toggle) {
-          toggle.addEventListener("click", function (e) {
-            e.preventDefault();
-
-            const parent = toggle.closest(".has-submenu");
-            const isOpen = parent.classList.contains("submenu-open");
-
-            closeAllSubmenus();
-
-            if (!isOpen) {
-              parent.classList.add("submenu-open");
-              toggle.setAttribute("aria-expanded", "true");
-            }
-          });
-        });
-      });
-    </script>
-
+  </footer>
+  <a id="backtotop" href="#top" aria-label="Til toppen"><i class="fa fa-chevron-up" aria-hidden="true"></i></a>
+  <script src="../layout/scripts/site.js"></script>
+  
 </body>
 </html>

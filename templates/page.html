@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--
+Template Name: Pedggie
+Author: <a href="http://www.os-templates.com/">OS Templates</a>
+Author URI: http://www.os-templates.com/
+Licence: Free to use under our free template licence terms
+Licence URI: http://www.os-templates.com/template-terms
+-->
+<!-- Genereret af generate_html.py. Redigér data/ eller templates/. -->
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$page_title</title>
+  <link rel="stylesheet" href="${root}layout/styles/layout.css">
+  $extra_head
+</head>
+<body id="top">
+  <a class="skip" href="#indhold">Gå til indhold</a>
+  <div class="wrapper row2">
+    <nav id="mainav" class="hoc clear" aria-label="Hovedmenu">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-menu">Oversigt</button>
+      <ul class="clear" id="main-menu">
+$navigation
+      </ul>
+    </nav>
+  </div>
+  <main id="indhold">
+$body
+  </main>
+  <footer class="wrapper row5">
+    <div id="copyright" class="hoc clear">
+      <p class="fl_left">Copyright &copy; 2015 - All Rights Reserved - <a href="${root}index.html">Bogklubben</a></p>
+      <p class="fl_right">Template by <a href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
+    </div>
+  </footer>
+  <a id="backtotop" href="#top" aria-label="Til toppen"><i class="fa fa-chevron-up" aria-hidden="true"></i></a>
+  <script src="${root}layout/scripts/site.js"></script>
+  $scripts
+</body>
+</html>

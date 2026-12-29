@@ -6,34 +6,27 @@ Author URI: http://www.os-templates.com/
 Licence: Free to use under our free template licence terms
 Licence URI: http://www.os-templates.com/template-terms
 -->
-<html>
-
+<!-- Genereret af generate_html.py. Redigér data/ eller templates/. -->
+<html lang="da">
 <head>
-  <title>Bogklubben</title>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link href="layout/styles/layout.css" rel="stylesheet" type="text/css" media="all">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bogklubben</title>
+  <link rel="stylesheet" href="layout/styles/layout.css">
+  
 </head>
-
 <body id="top">
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
+  <a class="skip" href="#indhold">Gå til indhold</a>
   <div class="wrapper row2">
-    <nav id="mainav" class="hoc clear">
-      <button class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-menu">
-        Oversigt
-      </button>
-      <!-- ################################################################################################ -->
+    <nav id="mainav" class="hoc clear" aria-label="Hovedmenu">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-menu">Oversigt</button>
       <ul class="clear" id="main-menu">
-        <li class="active"><a href="index.html">Forside</a></li>
-        <li><a href="books.html">Vores Bøger</a></li>
+        <li class="active"><a href="index.html" aria-current="page">Forside</a></li>
+        <li><a href="books.html">Vores bøger</a></li>
         <li class="has-submenu">
-          <button type="button" class="submenu-toggle" aria-expanded="false">
-            Yndlings Bøger
-          </button>
-          <ul class="submenu">
-            <li><a href="books/de_bedste.html">Højeste Ratings</a></li>
+          <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="menu-favourite">Yndlingsbøger</button>
+          <ul id="menu-favourite" class="submenu">
+            <li><a href="books/de_bedste.html">Bedst bedømte</a></li>
             <li><a href="books/nikolajs_yndlings.html">Nikolaj</a></li>
             <li><a href="books/Tokes_yndlings.html">Toke</a></li>
             <li><a href="books/Marius_yndlings.html">Marius</a></li>
@@ -42,10 +35,8 @@ Licence URI: http://www.os-templates.com/template-terms
           </ul>
         </li>
         <li class="has-submenu">
-          <button type="button" class="submenu-toggle" aria-expanded="false">
-            Bøger Valgt Af
-          </button>
-          <ul class="submenu">
+          <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="menu-chosen">Bøger valgt af</button>
+          <ul id="menu-chosen" class="submenu">
             <li><a href="personer/Nikolaj.html">Nikolaj</a></li>
             <li><a href="personer/Toke.html">Toke</a></li>
             <li><a href="personer/Marius.html">Marius</a></li>
@@ -53,468 +44,187 @@ Licence URI: http://www.os-templates.com/template-terms
             <li><a href="personer/Oliver.html">Oliver</a></li>
           </ul>
         </li>
+        <li><a href="statistik.html">Statistik</a></li>
       </ul>
-      <!-- ################################################################################################ -->
     </nav>
   </div>
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <div class="wrapper bgded overlay" style="background-image:url('images/demo/backgrounds/shelf.jpeg');">
-    <div id="pageintro" class="hoc clear">
-      <!-- ################################################################################################ -->
-      <article class="introtxt">
-        <h2 class="heading">Bogklubben</h2>
-        <p>Hvis man søger lidt inspiration til en bog</p>
-        <footer>
-          <ul class="nospace inline pushright">
-            <li><a class="btn" href="books.html">Vores bøger</a></li>
+  <main id="indhold">
+    <div class="wrapper bgded overlay" style="background-image:url('images/demo/backgrounds/shelf.jpeg')">
+      <div id="pageintro" class="hoc clear">
+        <article class="introtxt">
+          <h1 class="heading">Bogklubben</h1>
+          <p>Hvis man søger lidt inspiration til en bog</p>
+          <footer>
+            <a class="btn" href="books.html">Vores bøger</a>
+          </footer>
+        </article>
+      </div>
+    </div>
+    <section class="hoc container clear home-top">
+      <h2 class="center">Bedst bedømte bøger</h2>
+      <ul class="nospace elements featured-books">
+        <li class="full_width">
+          <article class="book-card">
+            <a class="book-link" href="books_html/the_book_of_illusions.html">
+              <figure>
+                <img src="images/medium/7f46388af221e0e5.webp" alt="" class="uniform-book-image" loading="eager" decoding="async">
+                <figcaption aria-hidden="true">Se bogen</figcaption>
+              </figure>
+              <div class="txtwrap">
+                <h2 class="heading">The Book of Illusions</h2>
+                <p><strong>Gennemsnit</strong> 21,75/30</p>
+              </div>
+            </a>
+          </article>
+        </li>
+        <li class="full_width">
+          <article class="book-card">
+            <a class="book-link" href="books_html/ddevaskeren.html">
+              <figure>
+                <img src="images/medium/4296a9e8b2e57080.webp" alt="" class="uniform-book-image" loading="eager" decoding="async">
+                <figcaption aria-hidden="true">Se bogen</figcaption>
+              </figure>
+              <div class="txtwrap">
+                <h2 class="heading">Dødevaskeren</h2>
+                <p><strong>Gennemsnit</strong> 21,75/30</p>
+              </div>
+            </a>
+          </article>
+        </li>
+        <li class="full_width">
+          <article class="book-card">
+            <a class="book-link" href="books_html/educated.html">
+              <figure>
+                <img src="images/medium/677d1f11b1a73ac3.webp" alt="" class="uniform-book-image" loading="eager" decoding="async">
+                <figcaption aria-hidden="true">Se bogen</figcaption>
+              </figure>
+              <div class="txtwrap">
+                <h2 class="heading">Educated</h2>
+                <p><strong>Gennemsnit</strong> 21,38/30</p>
+              </div>
+            </a>
+          </article>
+        </li>
+      </ul>
+    </section>
+    <div class="wrapper row3">
+      <div class="hoc container combined-section">
+        <section class="one_half first current-book-column">
+          <h2 class="center">Nuværende bog</h2>
+          <ul id="current-book" class="nospace elements current-book-list">
+            <li class="full_width">
+              <article class="book-card">
+                <a class="book-link" href="books_html/appelsinpigen.html">
+                  <figure>
+                    <img src="images/medium/1a25bd328ea5341e.webp" alt="" class="uniform-book-image" loading="eager" decoding="async">
+                    <figcaption aria-hidden="true">Se bogen</figcaption>
+                  </figure>
+                  <div class="txtwrap">
+                    <h2 class="heading">Appelsinpigen</h2>
+                    <p><strong>Valgt af</strong> Mathias</p>
+                  </div>
+                </a>
+              </article>
+            </li>
           </ul>
-        </footer>
-      </article>
-      <!-- ################################################################################################ -->
-    </div>
-  </div>
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <div class="hoc container clear">
-    <h2 class="center">Bedst Bedømte Bøger</h2>
-    <ul class="nospace elements">
-      <!-- Books will be loaded dynamically here -->
-    </ul>
-  </div>
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <div class="wrapper row3">
-    <div class="hoc container clear combined-section">
-
-      <div class="one_half first current-book-column">
-        <h2 class="center">Nuværende Bog</h2>
-        <ul id="current-book" class="nospace elements current-book-list"></ul>
+        </section>
+        <section class="one_half topics-column">
+          <h2 class="center">Emner</h2>
+          <div class="topic-grid">
+            <article class="topic-card">
+              <i class="icon fa fa-female" aria-hidden="true"></i>
+              <h3 class="font-x1 uppercase"><a href="books_html/ddevaskeren.html">Feminisme</a></h3>
+              <p>Dødevaskeren – Sara Omar</p>
+            </article>
+            <article class="topic-card">
+              <i class="icon fa fa-transgender-alt" aria-hidden="true"></i>
+              <h3 class="font-x1 uppercase"><a href="books_html/all_boys_arent_blue.html">Queer</a></h3>
+              <p>All Boys Aren&#x27;t Blue – George M. Johnson</p>
+            </article>
+            <article class="topic-card">
+              <i class="icon fa fa-flask" aria-hidden="true"></i>
+              <h3 class="font-x1 uppercase"><a href="books_html/a_brief_history_of_time.html">Videnskab</a></h3>
+              <p>A Brief History of Time – Stephen Hawking</p>
+            </article>
+            <article class="topic-card">
+              <i class="icon fa fa-heartbeat" aria-hidden="true"></i>
+              <h3 class="font-x1 uppercase"><a href="books_html/mans_search_for_meaning.html">Mening</a></h3>
+              <p>Man&#x27;s Search for Meaning – Viktor Frankl</p>
+            </article>
+          </div>
+        </section>
       </div>
-
-      <div class="one_half topics-column">
-        <h2 class="center">Emner</h2>
-
-        <div class="topic-grid">
-          <article class="topic-card">
-            <i class="icon fa fa-female"></i>
-            <h4 class="font-x1 uppercase"><a href="#">Feminisme</a></h4>
-            <p>Dødevaskeren - Sara Omar</p>
-          </article>
-
-          <article class="topic-card">
-            <i class="icon fa fa-transgender-alt"></i>
-            <h4 class="font-x1 uppercase"><a href="#">Queer</a></h4>
-            <p>Boys Aren't Always Blue - George M. Johnson</p>
-          </article>
-
-          <article class="topic-card">
-            <i class="icon fa fa-flask"></i>
-            <h4 class="font-x1 uppercase"><a href="#">Videnskab</a></h4>
-            <p>A Brief History of Time - Stephen Hawking</p>
-          </article>
-
-          <article class="topic-card">
-            <i class="icon fa fa-heartbeat"></i>
-            <h4 class="font-x1 uppercase"><a href="#">Mening</a></h4>
-            <p>Man's Search for Meaning - Viktor Frankl</p>
-          </article>
-        </div>
+    </div>
+    <div class="wrapper row0">
+      <div class="hoc container clear">
+        <section class="member-carousel" aria-label="Bogklubbens medlemmer">
+          <button class="member-arrow member-arrow-prev" type="button" aria-label="Vis forrige person">&#10094;</button>
+          <div class="member-stage">
+            <div class="member-slide is-active" data-member-name="Nikolaj">
+              <article class="center">
+                <a href="personer/Nikolaj.html"><img src="images/medium/8265789a532fb91f.webp" alt="Nikolaj" class="uniform-image" loading="lazy"></a>
+                <div class="txtwrap">
+                  <h2 class="heading">Nikolaj</h2>
+                  <p><a href="books/nikolajs_yndlings.html">Yndlingsbøger</a></p>
+                  <p><a href="personer/Nikolaj.html">Valgte bøger</a></p>
+                </div>
+              </article>
+            </div>
+            <div class="member-slide is-next" data-member-name="Toke">
+              <article class="center">
+                <a href="personer/Toke.html"><img src="images/medium/6d0116f907827119.webp" alt="Toke" class="uniform-image" loading="lazy"></a>
+                <div class="txtwrap">
+                  <h2 class="heading">Toke</h2>
+                  <p><a href="books/Tokes_yndlings.html">Yndlingsbøger</a></p>
+                  <p><a href="personer/Toke.html">Valgte bøger</a></p>
+                </div>
+              </article>
+            </div>
+            <div class="member-slide is-hidden" data-member-name="Marius">
+              <article class="center">
+                <a href="personer/Marius.html"><img src="images/medium/52afa472867ff923.webp" alt="Marius" class="uniform-image" loading="lazy"></a>
+                <div class="txtwrap">
+                  <h2 class="heading">Marius</h2>
+                  <p><a href="books/Marius_yndlings.html">Yndlingsbøger</a></p>
+                  <p><a href="personer/Marius.html">Valgte bøger</a></p>
+                </div>
+              </article>
+            </div>
+            <div class="member-slide is-hidden" data-member-name="Mathias">
+              <article class="center">
+                <a href="personer/Mathias.html"><img src="images/medium/4ac4d93ab6af9850.webp" alt="Mathias" class="uniform-image" loading="lazy"></a>
+                <div class="txtwrap">
+                  <h2 class="heading">Mathias</h2>
+                  <p><a href="books/Mathias_yndlings.html">Yndlingsbøger</a></p>
+                  <p><a href="personer/Mathias.html">Valgte bøger</a></p>
+                </div>
+              </article>
+            </div>
+            <div class="member-slide is-prev" data-member-name="Oliver">
+              <article class="center">
+                <a href="personer/Oliver.html"><img src="images/medium/6b6cdbf1cac7916a.webp" alt="Oliver" class="uniform-image" loading="lazy"></a>
+                <div class="txtwrap">
+                  <h2 class="heading">Oliver</h2>
+                  <p><a href="books/Olivers_yndlings.html">Yndlingsbøger</a></p>
+                  <p><a href="personer/Oliver.html">Valgte bøger</a></p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <button class="member-arrow member-arrow-next" type="button" aria-label="Vis næste person">&#10095;</button>
+          <p class="member-count" aria-live="polite"></p>
+        </section>
       </div>
-
-      <div class="clear"></div>
     </div>
-  </div>
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <div class="wrapper row0">
-    <div class="hoc container clear">
-
-      <section class="member-carousel" aria-label="Bogklubbens medlemmer">
-
-        <button class="member-arrow member-arrow-prev" type="button" aria-label="Vis forrige person">
-          &#10094;
-        </button>
-
-        <div class="member-stage">
-
-          <div class="member-slide is-active" data-member-name="Nikolaj" aria-hidden="false">
-
-            <article class="center">
-              <a href="personer/Nikolaj.html">
-                <img src="images/demo/people/niko.jpg" alt="Nikolaj" class="uniform-image">
-              </a>
-
-              <div class="txtwrap">
-                <h6 class="heading">Nikolaj</h6>
-                <p>
-                  <a href="books/nikolajs_yndlings.html">Yndlings</a>
-                </p>
-                <p>
-                  <a href="personer/Nikolaj.html">Valgte</a>
-                </p>
-              </div>
-            </article>
-          </div>
-
-          <div class="member-slide is-next" data-member-name="Toke" aria-hidden="false" tabindex="0">
-
-            <article class="center">
-              <a href="personer/Toke.html" tabindex="-1">
-                <img src="images/demo/people/toke.jpg" alt="Toke" class="uniform-image">
-              </a>
-
-              <div class="txtwrap">
-                <h6 class="heading">Toke</h6>
-                <p>
-                  <a href="books/Tokes_yndlings.html" tabindex="-1">Yndlings</a>
-                </p>
-                <p>
-                  <a href="personer/Toke.html" tabindex="-1">Valgte</a>
-                </p>
-              </div>
-            </article>
-          </div>
-
-          <div class="member-slide is-hidden" data-member-name="Marius" aria-hidden="true">
-
-            <article class="center">
-              <a href="personer/Marius.html" tabindex="-1">
-                <img src="images/demo/people/marius.jpg" alt="Marius" class="uniform-image">
-              </a>
-
-              <div class="txtwrap">
-                <h6 class="heading">Marius</h6>
-                <p>
-                  <a href="books/Marius_yndlings.html" tabindex="-1">Yndlings</a>
-                </p>
-                <p>
-                  <a href="personer/Marius.html" tabindex="-1">Valgte</a>
-                </p>
-              </div>
-            </article>
-          </div>
-
-          <div class="member-slide is-hidden" data-member-name="Mathias" aria-hidden="true">
-
-            <article class="center">
-              <a href="personer/Mathias.html" tabindex="-1">
-                <img src="images/demo/people/mathias.jpg" alt="Mathias" class="uniform-image">
-              </a>
-
-              <div class="txtwrap">
-                <h6 class="heading">Mathias</h6>
-                <p>
-                  <a href="books/Mathias_yndlings.html" tabindex="-1">Yndlings</a>
-                </p>
-                <p>
-                  <a href="personer/Mathias.html" tabindex="-1">Valgte</a>
-                </p>
-              </div>
-            </article>
-          </div>
-
-          <div class="member-slide is-prev" data-member-name="Oliver" aria-hidden="false" tabindex="0">
-
-            <article class="center">
-              <a href="personer/Oliver.html" tabindex="-1">
-                <img src="images/demo/people/oliver.jpg" alt="Oliver" class="uniform-image">
-              </a>
-
-              <div class="txtwrap">
-                <h6 class="heading">Oliver</h6>
-                <p>
-                  <a href="books/Olivers_yndlings.html" tabindex="-1">Yndlings</a>
-                </p>
-                <p>
-                  <a href="personer/Oliver.html" tabindex="-1">Valgte</a>
-                </p>
-              </div>
-            </article>
-          </div>
-
-        </div>
-
-        <button class="member-arrow member-arrow-next" type="button" aria-label="Vis næste person">
-          &#10095;
-        </button>
-
-        <p class="member-count" aria-live="polite">
-          Nikolaj — 1 af 5
-        </p>
-
-      </section>
-
-      <div class="clear"></div>
-    </div>
-  </div>
-
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <div class="wrapper row5">
+  </main>
+  <footer class="wrapper row5">
     <div id="copyright" class="hoc clear">
-      <!-- ################################################################################################ -->
-      <p class="fl_left">Copyright &copy; 2015 - All Rights Reserved - <a href="#">Domain Name</a></p>
-      <p class="fl_right">Template by <a target="_blank" href="http://www.os-templates.com/"
-          title="Free Website Templates">OS Templates</a></p>
-      <!-- ################################################################################################ -->
+      <p class="fl_left">Copyright &copy; 2015 - All Rights Reserved - <a href="index.html">Bogklubben</a></p>
+      <p class="fl_right">Template by <a href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
     </div>
-  </div>
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <!-- ################################################################################################ -->
-  <a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
-  <!-- JAVASCRIPTS -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const button = document.querySelector(".mobile-nav-toggle");
-      const menu = document.querySelector("#main-menu");
-
-      if (!button || !menu) return;
-
-      function closeAllSubmenus() {
-        menu.querySelectorAll(".submenu-open").forEach(function (item) {
-          item.classList.remove("submenu-open");
-        });
-
-        menu.querySelectorAll(".submenu-toggle").forEach(function (toggle) {
-          toggle.setAttribute("aria-expanded", "false");
-        });
-      }
-
-      function closeMenu() {
-        menu.classList.remove("is-open");
-        button.setAttribute("aria-expanded", "false");
-        closeAllSubmenus();
-      }
-
-      function openMenu() {
-        menu.classList.add("is-open");
-        button.setAttribute("aria-expanded", "true");
-      }
-
-      button.addEventListener("click", function () {
-        if (menu.classList.contains("is-open")) {
-          closeMenu();
-        } else {
-          openMenu();
-        }
-      });
-
-      // Close menu when a normal link is clicked
-      menu.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          closeMenu();
-        });
-      });
-
-      // Optional: if you have submenu buttons, only one stays open at a time
-      menu.querySelectorAll(".submenu-toggle").forEach(function (toggle) {
-        toggle.addEventListener("click", function (e) {
-          e.preventDefault();
-
-          const parent = toggle.closest(".has-submenu");
-          const isOpen = parent.classList.contains("submenu-open");
-
-          closeAllSubmenus();
-
-          if (!isOpen) {
-            parent.classList.add("submenu-open");
-            toggle.setAttribute("aria-expanded", "true");
-          }
-        });
-      });
-    });
-  </script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const carousel = document.querySelector(".member-carousel");
-
-      if (!carousel) return;
-
-      const stage = carousel.querySelector(".member-stage");
-      const slides = Array.from(
-        carousel.querySelectorAll(".member-slide")
-      );
-
-      const previousButton = carousel.querySelector(
-        ".member-arrow-prev"
-      );
-
-      const nextButton = carousel.querySelector(
-        ".member-arrow-next"
-      );
-
-      const count = carousel.querySelector(".member-count");
-
-      let activeIndex = 0;
-      let touchStartX = null;
-      let suppressClickUntil = 0;
-
-      function wrapIndex(index) {
-        return (index + slides.length) % slides.length;
-      }
-
-      function showMember(newIndex) {
-        activeIndex = wrapIndex(newIndex);
-
-        slides.forEach(function (slide, index) {
-          const distance = wrapIndex(index - activeIndex);
-
-          slide.classList.remove(
-            "is-active",
-            "is-prev",
-            "is-next",
-            "is-hidden"
-          );
-
-          let position = "hidden";
-
-          if (distance === 0) {
-            position = "active";
-          } else if (distance === 1) {
-            position = "next";
-          } else if (distance === slides.length - 1) {
-            position = "prev";
-          }
-
-          slide.classList.add("is-" + position);
-
-          const isHidden = position === "hidden";
-          const isActive = position === "active";
-          const isSideCard =
-            position === "prev" || position === "next";
-
-          slide.setAttribute(
-            "aria-hidden",
-            isHidden ? "true" : "false"
-          );
-
-          /*
-           * The left and right cards can be selected using
-           * the keyboard. The hidden cards cannot receive focus.
-           */
-          slide.tabIndex = isSideCard ? 0 : -1;
-
-          slide.querySelectorAll("a").forEach(function (link) {
-            link.tabIndex = isActive ? 0 : -1;
-          });
-        });
-
-        const activeSlide = slides[activeIndex];
-        const memberName =
-          activeSlide.dataset.memberName || "";
-
-        count.textContent =
-          memberName +
-          " — " +
-          (activeIndex + 1) +
-          " af " +
-          slides.length;
-      }
-
-      slides.forEach(function (slide, index) {
-        slide.addEventListener("click", function (event) {
-          /*
-           * Prevent the click generated immediately after
-           * a swipe from changing the person again.
-           */
-          if (Date.now() < suppressClickUntil) {
-            event.preventDefault();
-            return;
-          }
-
-          /*
-           * Links work normally when this is the centred card.
-           * Clicking a side card moves it into the centre.
-           */
-          if (index !== activeIndex) {
-            event.preventDefault();
-            showMember(index);
-          }
-        });
-
-        slide.addEventListener("keydown", function (event) {
-          if (
-            index !== activeIndex &&
-            (event.key === "Enter" || event.key === " ")
-          ) {
-            event.preventDefault();
-            showMember(index);
-          }
-        });
-      });
-
-      previousButton.addEventListener("click", function () {
-        showMember(activeIndex - 1);
-      });
-
-      nextButton.addEventListener("click", function () {
-        showMember(activeIndex + 1);
-      });
-
-      carousel.addEventListener("keydown", function (event) {
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          showMember(activeIndex - 1);
-        }
-
-        if (event.key === "ArrowRight") {
-          event.preventDefault();
-          showMember(activeIndex + 1);
-        }
-      });
-
-      /*
-       * Swipe support for phones and tablets.
-       */
-      stage.addEventListener(
-        "touchstart",
-        function (event) {
-          touchStartX = event.changedTouches[0].clientX;
-        },
-        { passive: true }
-      );
-
-      stage.addEventListener(
-        "touchend",
-        function (event) {
-          if (touchStartX === null) return;
-
-          const touchEndX = event.changedTouches[0].clientX;
-          const difference = touchEndX - touchStartX;
-
-          touchStartX = null;
-
-          if (Math.abs(difference) < 45) return;
-
-          suppressClickUntil = Date.now() + 400;
-
-          if (difference < 0) {
-            showMember(activeIndex + 1);
-          } else {
-            showMember(activeIndex - 1);
-          }
-        },
-        { passive: true }
-      );
-
-      showMember(0);
-    });
-  </script>
-  <script src="layout/scripts/jquery.min.js"></script>
-  <script src="layout/scripts/jquery.backtotop.js"></script>
-  <script src="layout/scripts/book_ratings.js"></script>
-  <script src="layout/scripts/top_books.js"></script>
-  <script src="layout/scripts/current_book.js"></script>
-  <!-- IE9 Placeholder Support -->
-  <script src="layout/scripts/jquery.placeholder.min.js"></script>
-  <!-- / IE9 Placeholder Support -->
+  </footer>
+  <a id="backtotop" href="#top" aria-label="Til toppen"><i class="fa fa-chevron-up" aria-hidden="true"></i></a>
+  <script src="layout/scripts/site.js"></script>
+  <script src="layout/scripts/members.js"></script>
 </body>
-
 </html>

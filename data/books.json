@@ -25,7 +25,9 @@
       "Mega nem og dejlig at læse, men mangler at stille spørgsmål og være kritisk",
       "--- Oliver ---"
     ],
-    "html_link": "tuesdays_with_morrie.html"
+    "html_link": "tuesdays_with_morrie.html",
+    "buy_url": "https://www.williamdam.dk/tuesdays-with-morrie-an-old-man-a-young-man-and-life-s-greatest-lesson__1664561",
+    "goodreads_url": "https://www.goodreads.com/book/show/6901.Tuesdays_with_Morrie"
   },
   {
     "title": "Brave New World",
@@ -53,29 +55,40 @@
       "Fedt univers, men føler den har langt mere potentiale",
       "--- Oliver ---"
     ],
-    "html_link": "brave_new_world.html"
+    "html_link": "brave_new_world.html",
+    "buy_url": "https://www.saxo.com/dk/brave-new-world-pb-a-format_aldous-huxley_paperback_9780099477464",
+    "goodreads_url": "https://www.goodreads.com/book/show/6081672-brave-new-world"
   },
   {
-        "title": "Hamnet",
-        "author": "Maggie O'Farrell",
-        "image": "images/demo/books/hamnet.jpg",
-        "picked_by": "Nikolaj",
-        "ratings": [
-            10.5,
-            16.5,
-            13.5,
-            16.5,
-            13.5
-        ],
-        "comments": [
-            "--- Nikolaj ---",
-            "--- Toke ---",
-            "--- Marius ---",
-            "God historie og rørnede, men lidt for kedelig til tider",
-            "--- Oliver ---"
-        ],
-        "html_link": "hamnet.html"
-    },
+    "title": "Hamnet",
+    "author": "Maggie O'Farrell",
+    "image": "images/demo/books/hamnet.jpg",
+    "picked_by": "Nikolaj",
+    "ratings": [
+      10.5,
+      16.5,
+      13.5,
+      16.5,
+      13.5
+    ],
+    "comments": [
+      "--- Nikolaj ---",
+      "--- Toke ---",
+      "--- Marius ---",
+      "God historie og rørnede, men lidt for kedelig til tider",
+      "--- Oliver ---"
+    ],
+    "html_link": "hamnet.html",
+    "reviewers": [
+      "Nikolaj",
+      "Toke",
+      "Marius",
+      "Mathias",
+      "Oliver"
+    ],
+    "buy_url": "https://www.saxo.com/dk/hamnet_bog_9781035431335",
+    "goodreads_url": "https://www.goodreads.com/book/show/57151368-hamnet"
+  },
   {
     "title": "Top Five Regrets of the Dying",
     "author": "Bronnie Ware",
@@ -102,7 +115,9 @@
       "Spændende historier, men lidt for oplagte 'regrets' og ikke nok dybde",
       "--- Oliver ---"
     ],
-    "html_link": "top_five_regrets_of_dying_people.html"
+    "html_link": "top_five_regrets_of_dying_people.html",
+    "buy_url": "https://www.saxo.com/dk/top-five-regrets-of-the-dying_bronnie-ware_paperback_9781788173421",
+    "goodreads_url": "https://www.goodreads.com/en/book/show/13059271-the-top-five-regrets-of-the-dying"
   },
   {
     "title": "A Brief History of Time",
@@ -130,10 +145,12 @@
       "Læs et kapitel, gå en tur uden musik, og så lad fantasien løbe fri om fysik og de store spørgsmål",
       ""
     ],
-    "html_link": "a_brief_history_of_time.html"
+    "html_link": "a_brief_history_of_time.html",
+    "buy_url": "https://www.saxo.com/dk/brief-history-of-time-a-from-big-bang-to-black-holes-pb_stephen-hawking_paperback_9780857501004",
+    "goodreads_url": "https://www.goodreads.com/book/show/17354.A_Brief_History_of_Time"
   },
   {
-    "title": "The book of Illusions",
+    "title": "The Book of Illusions",
     "author": "Paul Auster",
     "image": "images/demo/books/book_of_illusions.jpg",
     "picked_by": "Marius",
@@ -155,7 +172,9 @@
       "Meget tankevækkende, men for arbitrær historie",
       "Page-turner med masser af dybde og en smule mystik"
     ],
-    "html_link": "the_book_of_illusions.html"
+    "html_link": "the_book_of_illusions.html",
+    "buy_url": "https://www.saxo.com/dk/auster-p-book-of-illusions_paperback_9780571276639",
+    "goodreads_url": "https://www.goodreads.com/book/show/50618.The_Book_of_Illusions"
   },
   {
     "title": "Dødevaskeren",
@@ -180,7 +199,9 @@
       "Meget relevant, men havde tendens til at være deskriptiv",
       "Mega spændende historie, men manglede en stærkere følelsesmæssige forbindelse til nogle af personerne"
     ],
-    "html_link": "ddevaskeren.html"
+    "html_link": "ddevaskeren.html",
+    "buy_url": "https://www.saxo.com/dk/doedevaskeren_sara-omar_hardback_9788740053258",
+    "goodreads_url": "https://www.goodreads.com/book/show/36855408"
   },
   {
     "title": "All Boys Aren't Blue",
@@ -205,7 +226,9 @@
       "Eksotisk emne, men plottet var uklart",
       "Skuffede lidt og manglede noget dramatik og et stærkere plot"
     ],
-    "html_link": "all_boys_arent_blue.html"
+    "html_link": "all_boys_arent_blue.html",
+    "buy_url": "https://www.saxo.com/dk/all-boys-arent-blue_george-m-johnson_paperback_9780241515037",
+    "goodreads_url": "https://www.goodreads.com/book/show/39834234.All_Boys_Aren_t_Blue"
   },
   {
     "title": "Underskud",
@@ -230,7 +253,9 @@
       "Fed debat, men økonomisk grundlag er så tyndt, at argumenter ikke kan tages seriøst",
       "Emnet har kæmpe potentiale, men så skuffende"
     ],
-    "html_link": "underskud.html"
+    "html_link": "underskud.html",
+    "buy_url": "https://www.saxo.com/dk/underskud_bog_9788740074130",
+    "goodreads_url": "https://www.goodreads.com/en/book/show/212179308"
   },
   {
     "title": "Power and Progress",
@@ -255,7 +280,9 @@
       "Tung og for meget japperi",
       "Jeg nægter at læse den"
     ],
-    "html_link": "power_and_progress.html"
+    "html_link": "power_and_progress.html",
+    "buy_url": "https://www.saxo.com/dk/power-and-progress_bog_9781399804479",
+    "goodreads_url": "https://www.goodreads.com/book/show/74871480-power-and-progress"
   },
   {
     "title": "Educated",
@@ -280,7 +307,9 @@
       "Rigtig spændende historie, men var for deskriptiv og manglede bredere perspektiver",
       "Nem at læse, men mangler livstanker"
     ],
-    "html_link": "educated.html"
+    "html_link": "educated.html",
+    "buy_url": "https://www.saxo.com/dk/educated-pb-b-format_tara-westover_paperback_9780099511021",
+    "goodreads_url": "https://www.goodreads.com/book/show/35564920.Educated"
   },
   {
     "title": "Supertrends",
@@ -305,7 +334,9 @@
       "Overfladisk - bog baseret på tynde analyser og mavefornemmelser",
       "En hurtig bog af en hurtig mand"
     ],
-    "html_link": "supertrends.html"
+    "html_link": "supertrends.html",
+    "buy_url": "https://www.saxo.com/dk/supertrends_lars-tvede_haeftet_9788740046892",
+    "goodreads_url": "https://www.goodreads.com/book/show/49544932"
   },
   {
     "title": "Man's Search for Meaning",
@@ -330,7 +361,9 @@
       "Meget dyb bog, der sætter tingene i perspektiv",
       "Gav en af de dybeste samtaler i mit liv"
     ],
-    "html_link": "mans_search_for_meaning.html"
+    "html_link": "mans_search_for_meaning.html",
+    "buy_url": "https://www.saxo.com/dk/mans-search-for-meaning_viktor-e-frankl_paperback_9780807000007",
+    "goodreads_url": "https://www.goodreads.com/book/show/26147.Man_s_Search_for_Meaning"
   },
   {
     "title": "Kældermennesket",
@@ -355,6 +388,8 @@
       "",
       "Tung, men man lærer så meget om sig selv!"
     ],
-    "html_link": "kldermennesket.html"
+    "html_link": "kldermennesket.html",
+    "buy_url": "https://www.saxo.com/dk/kaeldermennesket_fm-dostojevskij_indbundet_9788727002279",
+    "goodreads_url": "https://www.goodreads.com/book/show/55239991-k-ldermennesket"
   }
 ]

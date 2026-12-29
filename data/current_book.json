@@ -1,23 +1,33 @@
 [
-    {
-        "title": "Appelsinpigen",
-        "author": "Jostein Gaarder",
-        "image": "images/demo/books/appelsinpigen.jpg",
-        "picked_by": "Mathias",
-        "ratings": [
-            0,
-            0,
-            0,
-            0,
-            0
-        ],
-        "comments": [
-            "--- Nikolaj ---",
-            "--- Toke ---",
-            "--- Marius ---",
-            "--- Mathias ---",
-            "--- Oliver ---"
-        ],
-        "html_link": "appelsinpigen.html"
-    }
+  {
+    "title": "Appelsinpigen",
+    "author": "Jostein Gaarder",
+    "image": "images/demo/books/appelsinpigen.jpg",
+    "picked_by": "Mathias",
+    "ratings": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "comments": [
+      "--- Nikolaj ---",
+      "--- Toke ---",
+      "--- Marius ---",
+      "--- Mathias ---",
+      "--- Oliver ---"
+    ],
+    "html_link": "appelsinpigen.html",
+    "reviewers": [
+      "Nikolaj",
+      "Toke",
+      "Marius",
+      "Mathias",
+      "Oliver"
+    ],
+    "buy_url": "https://www.williamdam.dk/the-orange-girl__1414890",
+    "goodreads_url": "https://www.goodreads.com/book/show/3461054-appelsinpigen",
+    "buy_label": "Køb på engelsk"
+  }
 ]

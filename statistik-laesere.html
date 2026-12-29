@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!--
+Template Name: Pedggie
+Author: <a href="http://www.os-templates.com/">OS Templates</a>
+Author URI: http://www.os-templates.com/
+Licence: Free to use under our free template licence terms
+Licence URI: http://www.os-templates.com/template-terms
+-->
+<!-- Genereret af generate_html.py. Redigér data/ eller templates/. -->
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistik · Mellem læserne · Bogklubben</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="layout/styles/layout.css?v=837175d33ccf">
+  <link rel="stylesheet" href="layout/styles/statistik.css?v=c122309a9c9d">
+</head>
+<body id="top">
+  <div class="wrapper row2">
+    <nav id="mainav" class="hoc clear" aria-label="Hovedmenu">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-menu">Oversigt</button>
+      <ul class="clear" id="main-menu">
+        <li><a href="index.html">Forside</a></li>
+        <li><a href="books.html">Vores bøger</a></li>
+        <li class="has-submenu">
+          <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="menu-favourite">Yndlingsbøger</button>
+          <ul id="menu-favourite" class="submenu">
+            <li><a href="books/de_bedste.html">Bedst bedømte</a></li>
+            <li><a href="books/nikolajs_yndlings.html">Nikolaj</a></li>
+            <li><a href="books/Tokes_yndlings.html">Toke</a></li>
+            <li><a href="books/Marius_yndlings.html">Marius</a></li>
+            <li><a href="books/Mathias_yndlings.html">Mathias</a></li>
+            <li><a href="books/Olivers_yndlings.html">Oliver</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="menu-chosen">Bøger valgt af</button>
+          <ul id="menu-chosen" class="submenu">
+            <li><a href="personer/Nikolaj.html">Nikolaj</a></li>
+            <li><a href="personer/Toke.html">Toke</a></li>
+            <li><a href="personer/Marius.html">Marius</a></li>
+            <li><a href="personer/Mathias.html">Mathias</a></li>
+            <li><a href="personer/Oliver.html">Oliver</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu active">
+          <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="menu-stats">Statistik</button>
+          <ul id="menu-stats" class="submenu">
+            <li><a href="statistik.html">Om bøgerne</a></li>
+            <li class="active"><a href="statistik-laesere.html" aria-current="page">Mellem læserne</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <main id="indhold">
+    <div class="wrapper row4">
+      <div class="hoc container stats">
+        <header class="stats-header center">
+          <h1 class="page-heading">Bogklubben i tal</h1>
+          <p><span>5 læsere</span><span>14 bøger</span><span>61 bedømmelser</span><span>18,24 point i snit</span></p>
+        </header>
+        <nav class="stats-tabs" aria-label="Statistik">
+          <a href="statistik.html" ><i class="fa fa-book" aria-hidden="true"></i>Om bøgerne</a>
+          <a href="statistik-laesere.html" aria-current="page"><i class="fa fa-users" aria-hidden="true"></i>Mellem læserne</a>
+        </nav>
+        <noscript>Slå JavaScript til for at se graferne.</noscript>
+        <div id="charts" hidden>
+    <div class="overview">
+            <section class="sheet member-chart">
+              <h2>Sådan giver vi point</h2>
+              <div class="switch" id="member-metric" role="group" aria-label="Mål for hver læser">
+                <button type="button" value="mean" aria-pressed="true">Gennemsnit</button>
+                <button type="button" value="sd" aria-pressed="false">Standardafvigelse</button>
+              </div>
+              <div id="member-bars"></div>
+              <div class="member-foot">
+                <p id="member-note" class="note" aria-live="polite"></p>
+                <label id="common-label"><input type="checkbox" id="common"> Kun de bøger, alle har bedømt</label>
+              </div>
+            </section>
+            <section class="sheet pair-chart">
+              <h2>Hvem er mest enige?</h2>
+              <div class="switch" id="pair-metric" role="group" aria-label="Mål for hvert par">
+                <button type="button" value="correlation" aria-pressed="true">Korrelation</button>
+                <button type="button" value="gap" aria-pressed="false">Pointforskel</button>
+              </div>
+              <div id="matrix"></div>
+              <p id="matrix-note" class="note" aria-live="polite"></p>
+              <p class="matrix-help">Vælg et felt for at sammenligne de to læsere.</p>
+            </section>
+          </div>
+          <section id="sammenlign" aria-labelledby="compare-title">
+            <h2 class="section-title" id="compare-title" tabindex="-1">Sammenlign to læsere</h2>
+            <div class="sheet comparison">
+              <div class="choosers">
+                <div class="chooser">
+                  <div id="avatar-a"></div>
+                  <select id="reader-a" aria-label="Første læser"></select>
+                  <p id="summary-a"></p>
+                </div>
+                <span class="and" aria-hidden="true">og</span>
+                <div class="chooser">
+                  <div id="avatar-b"></div>
+                  <select id="reader-b" aria-label="Anden læser"></select>
+                  <p id="summary-b"></p>
+                </div>
+              </div>
+              <div id="reference" hidden>
+                <label id="include-label"><input type="checkbox" id="include-goodreads"> Vis også Goodreads</label>
+                <span class="note" id="reference-hint">Du kan også vælge Goodreads som en af de to læsere.</span>
+              </div>
+              <div id="pair-summary" aria-live="polite" aria-atomic="true"></div>
+              <div id="pair-data">
+                <div class="plot-and-book">
+                  <figure class="plot-wrap">
+                    <div id="scatter" role="group" aria-label="Point på de fælles bøger"></div>
+                    <figcaption class="note">Hver prik er en bog. Den stiplede linje viser, hvor de to læsere gav lige mange point.
+                      <span id="reference-key" hidden></span>
+                    </figcaption>
+                  </figure>
+                  <div class="inspect-book">
+                    <label for="pick-book">Vælg en bog i grafen eller på listen</label>
+                    <select id="pick-book"></select>
+                    <div id="find-book" role="group" aria-label="Udvalgte fælles bøger">
+                      <button type="button" value="widest">Størst forskel</button>
+                      <button type="button" value="nearest">Mest enige</button>
+                      <button type="button" value="favourite">Fælles favorit</button>
+                    </div>
+                    <div id="book-detail" aria-live="polite" aria-atomic="true"></div>
+                  </div>
+                </div>
+                <details class="common-list">
+                  <summary id="all-pair-label"></summary>
+                  <div id="pair-list"></div>
+                </details>
+              </div>
+            </div>
+          </section>
+          <section id="outliers">
+            <h2 class="section-title">Mod strømmen</h2>
+            <div class="sheet">
+              <div class="chart-head">
+                <div>
+                  <h3>Hvor var vi mest uenige med resten?</h3>
+                  <p class="note">For hver bog sammenligner vi læserens point med de øvrige læseres snit.</p>
+                </div>
+                <select id="outlier-reader" aria-label="Vælg en læser til Mod strømmen"></select>
+              </div>
+              <div id="outlier-list" aria-live="polite"></div>
+            </div>
+          </section>
+          <details class="method">
+            <summary>Sådan regner vi</summary>
+            <p>En bedømmelse er et antal point ud af 30. Hver bedømmelse tæller én gang i klubbens gennemsnit.
+              Vi springer manglende bedømmelser over og tæller først den nuværende bog med, når den er læst og bedømt.</p>
+            <p><strong>Standardafvigelsen</strong> viser, hvor meget pointene spreder sig om gennemsnittet.
+              Vi tager kvadratroden af gennemsnittet af de kvadrerede afvigelser fra snittet.
+              På en bog er <strong>forskellen</strong> afstanden mellem laveste og højeste point.</p>
+            <p>For et par bruger vi kun de bøger, begge har bedømt. <strong>Pointforskel</strong> er gennemsnittet af de absolutte forskelle.
+              To læsere kan sagtens følges ad, selv om den ene konsekvent giver flere point.</p>
+            <p>En <strong>fælles favorit</strong> er en bog, hvor de to tilsammen har givet flest point.
+              Ved samme sum viser vi først den bog, de var mest enige om.</p>
+            <p><strong>Pearsons korrelation</strong> ligger mellem −1 og 1. Jo tættere på 1, desto mere følges de to læseres point ad.
+              En negativ værdi betyder, at høje point hos den ene typisk følges af lave hos den anden.
+              Vi viser en streg ved færre end tre fælles bøger, eller hvis en læser altid giver samme point.
+              Med få bøger kan én bedømmelse ændre tallet meget.</p>
+            <p>Rækken og kolonnen for Goodreads bruger det gemte gennemsnit af Goodreads-brugernes bedømmelser af hver bog. Vi ganger bogens stjerner med seks, så fem stjerner svarer til 30 point.
+              Vi bruger kun de bøger, der har en Goodreads-værdi, når vi sammenligner med Goodreads.
+              Tallene tæller aldrig med i klubbens egne bedømmelser.</p>
+          </details>
+        </div>
+        <p id="no-reviews" class="center" hidden>Vi mangler stadig den første bedømmelse.</p>
+      </div>
+    </div>
+    <script id="club-data" type="application/json">{"books":[{"title":"Tuesdays with Morrie","author":"Mitch Albom","picker":"Oliver","url":"books_html/tuesdays_with_morrie.html","cover":"images/small/930c938df47cac9e.webp","scores":{"Nikolaj":26,"Toke":23,"Marius":16,"Mathias":18,"Oliver":21},"count":5,"mean":20.8,"sd":3.54400902933387,"median":21,"low":16,"high":26,"range":10,"goodreads":{"stars":4.22,"points":25.32,"link":"https://www.goodreads.com/book/show/6901.Tuesdays_with_Morrie"}},{"title":"Brave New World","author":"Aldous Huxley","picker":"Marius","url":"books_html/brave_new_world.html","cover":"images/small/121942a7f25b6657.webp","scores":{"Nikolaj":15,"Toke":19,"Marius":23,"Mathias":19,"Oliver":22},"count":5,"mean":19.6,"sd":2.8,"median":19,"low":15,"high":23,"range":8,"goodreads":{"stars":3.98,"points":23.88,"link":"https://www.goodreads.com/book/show/6081672-brave-new-world"}},{"title":"Hamnet","author":"Maggie O'Farrell","picker":"Nikolaj","url":"books_html/hamnet.html","cover":"images/small/202bad09e027370d.webp","scores":{"Nikolaj":10.5,"Toke":16.5,"Marius":13.5,"Mathias":16.5,"Oliver":13.5},"count":5,"mean":14.1,"sd":2.244994432064365,"median":13.5,"low":10.5,"high":16.5,"range":6.0,"goodreads":{"stars":4.2,"points":25.2,"link":"https://www.goodreads.com/book/show/57151368-hamnet"}},{"title":"Top Five Regrets of the Dying","author":"Bronnie Ware","picker":"Toke","url":"books_html/top_five_regrets_of_dying_people.html","cover":"images/small/1fc4ea971fb953f0.webp","scores":{"Nikolaj":22.5,"Toke":27,"Marius":21,"Mathias":16.5,"Oliver":12},"count":5,"mean":19.8,"sd":5.143928459844674,"median":21,"low":12,"high":27,"range":15,"goodreads":{"stars":3.75,"points":22.5,"link":"https://www.goodreads.com/en/book/show/13059271-the-top-five-regrets-of-the-dying"}},{"title":"A Brief History of Time","author":"Stephen Hawking","picker":"Mathias","url":"books_html/a_brief_history_of_time.html","cover":"images/small/67c9ac9fd9c9768f.webp","scores":{"Nikolaj":12,"Toke":24,"Marius":15,"Mathias":27,"Oliver":28.5},"count":5,"mean":21.3,"sd":6.6,"median":24,"low":12,"high":28.5,"range":16.5,"goodreads":{"stars":4.21,"points":25.26,"link":"https://www.goodreads.com/book/show/17354.A_Brief_History_of_Time"}},{"title":"The Book of Illusions","author":"Paul Auster","picker":"Marius","url":"books_html/the_book_of_illusions.html","cover":"images/small/7f46388af221e0e5.webp","scores":{"Nikolaj":22.5,"Toke":18,"Marius":22.5,"Mathias":24},"count":4,"mean":21.75,"sd":2.25,"median":22.5,"low":18,"high":24,"range":6,"goodreads":{"stars":3.9,"points":23.4,"link":"https://www.goodreads.com/book/show/50618.The_Book_of_Illusions"}},{"title":"Dødevaskeren","author":"Sara Omar","picker":"Nikolaj","url":"books_html/ddevaskeren.html","cover":"images/small/4296a9e8b2e57080.webp","scores":{"Nikolaj":24,"Toke":21,"Marius":18,"Mathias":24},"count":4,"mean":21.75,"sd":2.48746859276655,"median":22.5,"low":18,"high":24,"range":6,"goodreads":{"stars":4.13,"points":24.78,"link":"https://www.goodreads.com/book/show/36855408"}},{"title":"All Boys Aren't Blue","author":"George M. Johnson","picker":"Toke","url":"books_html/all_boys_arent_blue.html","cover":"images/small/635e6bdcdf93a84e.webp","scores":{"Nikolaj":22.5,"Toke":19.5,"Marius":15,"Mathias":15},"count":4,"mean":18.0,"sd":3.181980515339464,"median":17.25,"low":15,"high":22.5,"range":7.5,"goodreads":{"stars":4.18,"points":25.08,"link":"https://www.goodreads.com/book/show/39834234.All_Boys_Aren_t_Blue"}},{"title":"Underskud","author":"Emma Holten","picker":"Mathias","url":"books_html/underskud.html","cover":"images/small/ebe0fc747e51a6b0.webp","scores":{"Nikolaj":15,"Toke":10.5,"Marius":10.5,"Mathias":6},"count":4,"mean":10.5,"sd":3.181980515339464,"median":10.5,"low":6,"high":15,"range":9,"goodreads":{"stars":4.17,"points":25.02,"link":"https://www.goodreads.com/en/book/show/212179308"}},{"title":"Power and Progress","author":"Daron Acemoglu and Simon Johnson","picker":"Marius","url":"books_html/power_and_progress.html","cover":"images/small/0fb4ed0d4c6b33eb.webp","scores":{"Nikolaj":13.5,"Toke":18,"Marius":15,"Mathias":6},"count":4,"mean":13.125,"sd":4.421184795956848,"median":14.25,"low":6,"high":18,"range":12,"goodreads":{"stars":3.94,"points":23.64,"link":"https://www.goodreads.com/book/show/74871480-power-and-progress"}},{"title":"Educated","author":"Tara Westover","picker":"Nikolaj","url":"books_html/educated.html","cover":"images/small/677d1f11b1a73ac3.webp","scores":{"Nikolaj":24,"Toke":21,"Marius":21,"Mathias":19.5},"count":4,"mean":21.375,"sd":1.6345871038277526,"median":21.0,"low":19.5,"high":24,"range":4.5,"goodreads":{"stars":4.46,"points":26.76,"link":"https://www.goodreads.com/book/show/35564920.Educated"}},{"title":"Supertrends","author":"Lars Tvede","picker":"Toke","url":"books_html/supertrends.html","cover":"images/small/ba927df52804ee48.webp","scores":{"Nikolaj":12,"Toke":21,"Marius":15,"Mathias":12},"count":4,"mean":15,"sd":3.6742346141747673,"median":13.5,"low":12,"high":21,"range":9,"goodreads":{"stars":3.64,"points":21.84,"link":"https://www.goodreads.com/book/show/49544932"}},{"title":"Man's Search for Meaning","author":"Viktor Frankl","picker":"Oliver","url":"books_html/mans_search_for_meaning.html","cover":"images/small/61799bb853ada656.webp","scores":{"Nikolaj":22.5,"Toke":24,"Marius":15,"Mathias":21},"count":4,"mean":20.625,"sd":3.416412592179112,"median":21.75,"low":15,"high":24,"range":9,"goodreads":{"stars":4.36,"points":26.16,"link":"https://www.goodreads.com/book/show/26147.Man_s_Search_for_Meaning"}},{"title":"Kældermennesket","author":"Fyodor Dostoveskij","picker":"Mathias","url":"books_html/kldermennesket.html","cover":"images/small/1ba18c22cad683b5.webp","scores":{"Nikolaj":9,"Toke":15,"Oliver":18,"Mathias":24},"count":4,"mean":16.5,"sd":5.408326913195984,"median":16.5,"low":9,"high":24,"range":15,"goodreads":{"stars":4.16,"points":24.96,"link":"https://www.goodreads.com/book/show/55239991-k-ldermennesket"}}],"people":[{"name":"Nikolaj","photo":"images/small/8265789a532fb91f.webp","count":14,"mean":17.928571428571427,"sd":5.759641428748417,"median":18.75,"low":9,"high":26,"range":17,"shared":{"count":5,"mean":17.2,"sd":6.038211655780211,"median":15,"low":10.5,"high":26,"range":15.5}},{"name":"Toke","photo":"images/small/6d0116f907827119.webp","count":14,"mean":19.821428571428573,"sd":4.047076294142753,"median":20.25,"low":10.5,"high":27,"range":16.5,"shared":{"count":5,"mean":21.9,"sd":3.7202150475476548,"median":23,"low":16.5,"high":27,"range":10.5}},{"name":"Marius","photo":"images/small/52afa472867ff923.webp","count":13,"mean":16.96153846153846,"sd":3.666173536859223,"median":15,"low":10.5,"high":23,"range":12.5,"shared":{"count":5,"mean":17.7,"sd":3.655133376499413,"median":16,"low":13.5,"high":23,"range":9.5}},{"name":"Mathias","photo":"images/small/4ac4d93ab6af9850.webp","count":14,"mean":17.75,"sd":6.198358077518824,"median":18.5,"low":6,"high":27,"range":21,"shared":{"count":5,"mean":19.4,"sd":3.916631205513228,"median":18,"low":16.5,"high":27,"range":10.5}},{"name":"Oliver","photo":"images/small/6b6cdbf1cac7916a.webp","count":6,"mean":19.166666666666668,"sd":5.527707983925667,"median":19.5,"low":12,"high":28.5,"range":16.5,"shared":{"count":5,"mean":19.4,"sd":6.028266749240614,"median":21,"low":12,"high":28.5,"range":16.5}}],"max":30,"club":{"count":61,"mean":18.237704918032787,"sd":5.2100207335551145,"median":18,"low":6,"high":28.5,"range":22.5},"pairs":[{"people":["Nikolaj","Toke"],"rows":[{"book":4,"gap":12},{"book":11,"gap":9},{"book":2,"gap":6.0},{"book":13,"gap":6},{"book":3,"gap":4.5},{"book":5,"gap":4.5},{"book":8,"gap":4.5},{"book":9,"gap":4.5},{"book":1,"gap":4},{"book":0,"gap":3},{"book":6,"gap":3},{"book":7,"gap":3.0},{"book":10,"gap":3},{"book":12,"gap":1.5}],"picks":{"widest":4,"nearest":12,"favourite":3},"count":14,"gap":4.892857142857143,"same":0,"correlation":0.47748783051243565,"summary":{"Nikolaj":{"count":14,"mean":17.928571428571427,"sd":5.759641428748417,"median":18.75,"low":9,"high":26,"range":17},"Toke":{"count":14,"mean":19.821428571428573,"sd":4.047076294142753,"median":20.25,"low":10.5,"high":27,"range":16.5}},"benchmark":{"count":14,"closer":{"Nikolaj":7,"Toke":7},"ties":0}},{"people":["Nikolaj","Marius"],"rows":[{"book":0,"gap":10},{"book":1,"gap":8},{"book":7,"gap":7.5},{"book":12,"gap":7.5},{"book":6,"gap":6},{"book":8,"gap":4.5},{"book":2,"gap":3.0},{"book":4,"gap":3},{"book":10,"gap":3},{"book":11,"gap":3},{"book":3,"gap":1.5},{"book":9,"gap":1.5},{"book":5,"gap":0.0}],"picks":{"widest":0,"nearest":5,"favourite":5},"count":13,"gap":4.5,"same":1,"correlation":0.4191678709957778,"summary":{"Nikolaj":{"count":13,"mean":18.615384615384617,"sd":5.396415641437187,"median":22.5,"low":10.5,"high":26,"range":15.5},"Marius":{"count":13,"mean":16.96153846153846,"sd":3.666173536859223,"median":15,"low":10.5,"high":23,"range":12.5}},"benchmark":{"count":13,"closer":{"Nikolaj":7,"Marius":5},"ties":1}},{"people":["Nikolaj","Mathias"],"rows":[{"book":4,"gap":15},{"book":13,"gap":15},{"book":8,"gap":9},{"book":0,"gap":8},{"book":7,"gap":7.5},{"book":9,"gap":7.5},{"book":2,"gap":6.0},{"book":3,"gap":6.0},{"book":10,"gap":4.5},{"book":1,"gap":4},{"book":5,"gap":1.5},{"book":12,"gap":1.5},{"book":6,"gap":0},{"book":11,"gap":0}],"picks":{"widest":4,"nearest":11,"favourite":6},"count":14,"gap":6.107142857142857,"same":2,"correlation":0.1825713928529557,"summary":{"Nikolaj":{"count":14,"mean":17.928571428571427,"sd":5.759641428748417,"median":18.75,"low":9,"high":26,"range":17},"Mathias":{"count":14,"mean":17.75,"sd":6.198358077518824,"median":18.5,"low":6,"high":27,"range":21}},"benchmark":{"count":14,"closer":{"Nikolaj":7,"Mathias":5},"ties":2}},{"people":["Nikolaj","Oliver"],"rows":[{"book":4,"gap":16.5},{"book":3,"gap":10.5},{"book":13,"gap":9},{"book":1,"gap":7},{"book":0,"gap":5},{"book":2,"gap":3.0}],"picks":{"widest":4,"nearest":2,"favourite":0},"count":6,"gap":8.5,"same":0,"correlation":-0.13913329488097873,"summary":{"Nikolaj":{"count":6,"mean":15.833333333333334,"sd":6.302556800396346,"median":13.5,"low":9,"high":26,"range":17},"Oliver":{"count":6,"mean":19.166666666666668,"sd":5.527707983925667,"median":19.5,"low":12,"high":28.5,"range":16.5}},"benchmark":{"count":6,"closer":{"Nikolaj":2,"Oliver":4},"ties":0}},{"people":["Toke","Marius"],"rows":[{"book":4,"gap":9},{"book":12,"gap":9},{"book":0,"gap":7},{"book":3,"gap":6},{"book":11,"gap":6},{"book":5,"gap":4.5},{"book":7,"gap":4.5},{"book":1,"gap":4},{"book":2,"gap":3.0},{"book":6,"gap":3},{"book":9,"gap":3},{"book":8,"gap":0.0},{"book":10,"gap":0}],"picks":{"widest":4,"nearest":10,"favourite":3},"count":13,"gap":4.538461538461538,"same":2,"correlation":0.392201720269531,"summary":{"Toke":{"count":13,"mean":20.192307692307693,"sd":3.9639649029070996,"median":21,"low":10.5,"high":27,"range":16.5},"Marius":{"count":13,"mean":16.96153846153846,"sd":3.666173536859223,"median":15,"low":10.5,"high":23,"range":12.5}},"benchmark":{"count":13,"closer":{"Toke":8,"Marius":3},"ties":2}},{"people":["Toke","Mathias"],"rows":[{"book":9,"gap":12},{"book":3,"gap":10.5},{"book":11,"gap":9},{"book":13,"gap":9},{"book":5,"gap":6},{"book":0,"gap":5},{"book":7,"gap":4.5},{"book":8,"gap":4.5},{"book":4,"gap":3},{"book":6,"gap":3},{"book":12,"gap":3},{"book":10,"gap":1.5},{"book":1,"gap":0},{"book":2,"gap":0.0}],"picks":{"widest":9,"nearest":2,"favourite":4},"count":14,"gap":5.071428571428571,"same":2,"correlation":0.3989969138894392,"summary":{"Toke":{"count":14,"mean":19.821428571428573,"sd":4.047076294142753,"median":20.25,"low":10.5,"high":27,"range":16.5},"Mathias":{"count":14,"mean":17.75,"sd":6.198358077518824,"median":18.5,"low":6,"high":27,"range":21}},"benchmark":{"count":14,"closer":{"Toke":9,"Mathias":3},"ties":2}},{"people":["Toke","Oliver"],"rows":[{"book":3,"gap":15},{"book":4,"gap":4.5},{"book":1,"gap":3},{"book":2,"gap":3.0},{"book":13,"gap":3},{"book":0,"gap":2}],"picks":{"widest":3,"nearest":0,"favourite":4},"count":6,"gap":5.083333333333333,"same":0,"correlation":0.10971017221328273,"summary":{"Toke":{"count":6,"mean":20.75,"sd":4.259792639710686,"median":21.0,"low":15,"high":27,"range":12},"Oliver":{"count":6,"mean":19.166666666666668,"sd":5.527707983925667,"median":19.5,"low":12,"high":28.5,"range":16.5}},"benchmark":{"count":6,"closer":{"Toke":4,"Oliver":2},"ties":0}},{"people":["Marius","Mathias"],"rows":[{"book":4,"gap":12},{"book":9,"gap":9},{"book":6,"gap":6},{"book":12,"gap":6},{"book":3,"gap":4.5},{"book":8,"gap":4.5},{"book":1,"gap":4},{"book":2,"gap":3.0},{"book":11,"gap":3},{"book":0,"gap":2},{"book":5,"gap":1.5},{"book":10,"gap":1.5},{"book":7,"gap":0}],"picks":{"widest":4,"nearest":7,"favourite":5},"count":13,"gap":4.384615384615385,"same":1,"correlation":0.495642079125684,"summary":{"Marius":{"count":13,"mean":16.96153846153846,"sd":3.666173536859223,"median":15,"low":10.5,"high":23,"range":12.5},"Mathias":{"count":13,"mean":17.26923076923077,"sd":6.17568241204467,"median":18,"low":6,"high":27,"range":21}},"benchmark":{"count":13,"closer":{"Marius":6,"Mathias":6},"ties":1}},{"people":["Marius","Oliver"],"rows":[{"book":4,"gap":13.5},{"book":3,"gap":9},{"book":0,"gap":5},{"book":1,"gap":1},{"book":2,"gap":0.0}],"picks":{"widest":4,"nearest":2,"favourite":1},"count":5,"gap":5.7,"same":1,"correlation":-0.11936034294303034,"summary":{"Marius":{"count":5,"mean":17.7,"sd":3.655133376499413,"median":16,"low":13.5,"high":23,"range":9.5},"Oliver":{"count":5,"mean":19.4,"sd":6.028266749240614,"median":21,"low":12,"high":28.5,"range":16.5}},"benchmark":{"count":5,"closer":{"Marius":2,"Oliver":2},"ties":1}},{"people":["Mathias","Oliver"],"rows":[{"book":13,"gap":6},{"book":3,"gap":4.5},{"book":0,"gap":3},{"book":1,"gap":3},{"book":2,"gap":3.0},{"book":4,"gap":1.5}],"picks":{"widest":13,"nearest":4,"favourite":4},"count":6,"gap":3.5,"same":0,"correlation":0.7534376192259643,"summary":{"Mathias":{"count":6,"mean":20.166666666666668,"sd":3.96512575112344,"median":18.5,"low":16.5,"high":27,"range":10.5},"Oliver":{"count":6,"mean":19.166666666666668,"sd":5.527707983925667,"median":19.5,"low":12,"high":28.5,"range":16.5}},"benchmark":{"count":6,"closer":{"Mathias":4,"Oliver":2},"ties":0}}],"differences":{"Nikolaj":[{"book":4,"rest":23.625,"gap":-11.625},{"book":13,"rest":19,"gap":-10},{"book":0,"rest":19.5,"gap":6.5},{"book":7,"rest":16.5,"gap":6.0},{"book":8,"rest":9.0,"gap":6.0},{"book":1,"rest":20.75,"gap":-5.75},{"book":2,"rest":15.0,"gap":-4.5},{"book":11,"rest":16,"gap":-4},{"book":10,"rest":20.5,"gap":3.5},{"book":3,"rest":19.125,"gap":3.375},{"book":6,"rest":21,"gap":3},{"book":12,"rest":20,"gap":2.5},{"book":5,"rest":21.5,"gap":1.0},{"book":9,"rest":13,"gap":0.5}],"Toke":[{"book":3,"rest":18.0,"gap":9.0},{"book":11,"rest":13,"gap":8},{"book":9,"rest":11.5,"gap":6.5},{"book":5,"rest":23.0,"gap":-5.0},{"book":12,"rest":19.5,"gap":4.5},{"book":4,"rest":20.625,"gap":3.375},{"book":2,"rest":13.5,"gap":3.0},{"book":0,"rest":20.25,"gap":2.75},{"book":7,"rest":17.5,"gap":2.0},{"book":13,"rest":17,"gap":-2},{"book":6,"rest":22,"gap":-1},{"book":1,"rest":19.75,"gap":-0.75},{"book":10,"rest":21.5,"gap":-0.5},{"book":8,"rest":10.5,"gap":0.0}],"Marius":[{"book":4,"rest":22.875,"gap":-7.875},{"book":12,"rest":22.5,"gap":-7.5},{"book":0,"rest":22,"gap":-6},{"book":6,"rest":23,"gap":-5},{"book":1,"rest":18.75,"gap":4.25},{"book":7,"rest":19.0,"gap":-4.0},{"book":9,"rest":12.5,"gap":2.5},{"book":3,"rest":19.5,"gap":1.5},{"book":5,"rest":21.5,"gap":1.0},{"book":2,"rest":14.25,"gap":-0.75},{"book":10,"rest":21.5,"gap":-0.5},{"book":8,"rest":10.5,"gap":0.0},{"book":11,"rest":15,"gap":0}],"Mathias":[{"book":13,"rest":14,"gap":10},{"book":9,"rest":15.5,"gap":-9.5},{"book":4,"rest":19.875,"gap":7.125},{"book":8,"rest":12.0,"gap":-6.0},{"book":3,"rest":20.625,"gap":-4.125},{"book":7,"rest":19.0,"gap":-4.0},{"book":11,"rest":16,"gap":-4},{"book":0,"rest":21.5,"gap":-3.5},{"book":2,"rest":13.5,"gap":3.0},{"book":5,"rest":21.0,"gap":3.0},{"book":6,"rest":21,"gap":3},{"book":10,"rest":22,"gap":-2.5},{"book":1,"rest":19.75,"gap":-0.75},{"book":12,"rest":20.5,"gap":0.5}],"Oliver":[{"book":3,"rest":21.75,"gap":-9.75},{"book":4,"rest":19.5,"gap":9.0},{"book":1,"rest":19,"gap":3},{"book":13,"rest":16,"gap":2},{"book":2,"rest":14.25,"gap":-0.75},{"book":0,"rest":20.75,"gap":0.25}]},"goodreadsPairs":[{"people":["Nikolaj","Goodreads"],"rows":[{"book":13,"gap":15.96},{"book":2,"gap":14.7},{"book":4,"gap":13.260000000000002},{"book":9,"gap":10.14},{"book":8,"gap":10.02},{"book":11,"gap":9.84},{"book":1,"gap":8.879999999999999},{"book":12,"gap":3.66},{"book":10,"gap":2.7600000000000016},{"book":7,"gap":2.5799999999999983},{"book":5,"gap":0.8999999999999986},{"book":6,"gap":0.7800000000000011},{"book":0,"gap":0.6799999999999997},{"book":3,"gap":0.0}],"picks":{"widest":13,"nearest":3,"favourite":0},"count":14,"gap":6.725714285714286,"same":1,"correlation":0.22955949691301888,"summary":{"Nikolaj":{"count":14,"mean":17.928571428571427,"sd":5.759641428748417,"median":18.75,"low":9,"high":26,"range":17},"Goodreads":{"count":14,"mean":24.557142857142857,"sd":1.3055892406519454,"median":24.990000000000002,"low":21.84,"high":26.76,"range":4.920000000000002}}},{"people":["Toke","Goodreads"],"rows":[{"book":8,"gap":14.52},{"book":13,"gap":9.96},{"book":2,"gap":8.7},{"book":10,"gap":5.760000000000002},{"book":9,"gap":5.640000000000001},{"book":7,"gap":5.579999999999998},{"book":5,"gap":5.399999999999999},{"book":1,"gap":4.879999999999999},{"book":3,"gap":4.5},{"book":6,"gap":3.780000000000001},{"book":0,"gap":2.3200000000000003},{"book":12,"gap":2.16},{"book":4,"gap":1.2600000000000016},{"book":11,"gap":0.8399999999999999}],"picks":{"widest":8,"nearest":11,"favourite":12},"count":14,"gap":5.378571428571429,"same":0,"correlation":-0.09837503749203273,"summary":{"Toke":{"count":14,"mean":19.821428571428573,"sd":4.047076294142753,"median":20.25,"low":10.5,"high":27,"range":16.5},"Goodreads":{"count":14,"mean":24.557142857142857,"sd":1.3055892406519454,"median":24.990000000000002,"low":21.84,"high":26.76,"range":4.920000000000002}}},{"people":["Marius","Goodreads"],"rows":[{"book":8,"gap":14.52},{"book":2,"gap":11.7},{"book":12,"gap":11.16},{"book":4,"gap":10.260000000000002},{"book":7,"gap":10.079999999999998},{"book":0,"gap":9.32},{"book":9,"gap":8.64},{"book":11,"gap":6.84},{"book":6,"gap":6.780000000000001},{"book":10,"gap":5.760000000000002},{"book":3,"gap":1.5},{"book":5,"gap":0.8999999999999986},{"book":1,"gap":0.879999999999999}],"picks":{"widest":8,"nearest":1,"favourite":10},"count":13,"gap":7.564615384615385,"same":0,"correlation":-0.21833439577451966,"summary":{"Marius":{"count":13,"mean":16.96153846153846,"sd":3.666173536859223,"median":15,"low":10.5,"high":23,"range":12.5},"Goodreads":{"count":13,"mean":24.526153846153846,"sd":1.3499033495974586,"median":25.02,"low":21.84,"high":26.76,"range":4.920000000000002}}},{"people":["Mathias","Goodreads"],"rows":[{"book":8,"gap":19.02},{"book":9,"gap":17.64},{"book":7,"gap":10.079999999999998},{"book":11,"gap":9.84},{"book":2,"gap":8.7},{"book":0,"gap":7.32},{"book":10,"gap":7.260000000000002},{"book":3,"gap":6.0},{"book":12,"gap":5.16},{"book":1,"gap":4.879999999999999},{"book":4,"gap":1.7399999999999984},{"book":13,"gap":0.9600000000000009},{"book":6,"gap":0.7800000000000011},{"book":5,"gap":0.6000000000000014}],"picks":{"widest":8,"nearest":5,"favourite":4},"count":14,"gap":7.1414285714285715,"same":0,"correlation":0.29021546344661914,"summary":{"Mathias":{"count":14,"mean":17.75,"sd":6.198358077518824,"median":18.5,"low":6,"high":27,"range":21},"Goodreads":{"count":14,"mean":24.557142857142857,"sd":1.3055892406519454,"median":24.990000000000002,"low":21.84,"high":26.76,"range":4.920000000000002}}},{"people":["Oliver","Goodreads"],"rows":[{"book":2,"gap":11.7},{"book":3,"gap":10.5},{"book":13,"gap":6.960000000000001},{"book":0,"gap":4.32},{"book":4,"gap":3.2399999999999984},{"book":1,"gap":1.879999999999999}],"picks":{"widest":2,"nearest":1,"favourite":4},"count":6,"gap":6.433333333333333,"same":0,"correlation":0.48920351232922393,"summary":{"Oliver":{"count":6,"mean":19.166666666666668,"sd":5.527707983925667,"median":19.5,"low":12,"high":28.5,"range":16.5},"Goodreads":{"count":6,"mean":24.52,"sd":1.0274239631233062,"median":25.08,"low":22.5,"high":25.32,"range":2.8200000000000003}}}]}</script>
+  </main>
+  <footer class="wrapper row5">
+    <div id="copyright" class="hoc clear">
+      <p class="fl_left">Copyright &copy; 2015 - All Rights Reserved - <a href="index.html">Bogklubben</a></p>
+      <p class="fl_right">Template by <a href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
+    </div>
+  </footer>
+  <a id="backtotop" href="#top" aria-label="Til toppen"><i class="fa fa-chevron-up" aria-hidden="true"></i></a>
+  <script src="layout/scripts/site.js?v=766df2a74659"></script>
+  <script src="layout/scripts/statistik.js?v=c57e53cb1672"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ function renderPage() {
   const [title, markup] = pages[path];
   document.title = title;
   content.innerHTML = markup.replace(/images\/[\w./ -]+\.(?:png|webp|jpe?g|gif)/gi, src => files[assets[src]] || src);
-  if (path === 'statistik.html') renderStats();
+  if (document.getElementById('club-data')) renderStats();
   if (path === 'index.html') renderMembers();
 
   for (const link of document.querySelectorAll('a[href]')) {

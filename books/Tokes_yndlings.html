@@ -12,12 +12,11 @@ Licence URI: http://www.os-templates.com/template-terms
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tokes yndlingsbøger · Bogklubben</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
-  <link rel="stylesheet" href="../layout/styles/layout.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../layout/styles/layout.css?v=837175d33ccf">
   
 </head>
 <body id="top">
-  <a class="skip" href="#indhold">Gå til indhold</a>
   <div class="wrapper row2">
     <nav id="mainav" class="hoc clear" aria-label="Hovedmenu">
       <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-menu">Oversigt</button>
@@ -45,7 +44,13 @@ Licence URI: http://www.os-templates.com/template-terms
             <li><a href="../personer/Oliver.html">Oliver</a></li>
           </ul>
         </li>
-        <li><a href="../statistik.html">Statistik</a></li>
+        <li class="has-submenu">
+          <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="menu-stats">Statistik</button>
+          <ul id="menu-stats" class="submenu">
+            <li><a href="../statistik.html">Om bøgerne</a></li>
+            <li><a href="../statistik-laesere.html">Mellem læserne</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </div>
@@ -261,7 +266,7 @@ Licence URI: http://www.os-templates.com/template-terms
     </div>
   </footer>
   <a id="backtotop" href="#top" aria-label="Til toppen"><i class="fa fa-chevron-up" aria-hidden="true"></i></a>
-  <script src="../layout/scripts/site.js"></script>
+  <script src="../layout/scripts/site.js?v=766df2a74659"></script>
   
 </body>
 </html>

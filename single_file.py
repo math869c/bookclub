@@ -48,7 +48,7 @@ def write_single(root, pages, image_preview):
         content[path] = [title, main]
 
     files = {path: data_url(root / path) for path in sorted(set(assets.values()))}
-    shell = pages["statistik.html"].split('<script src="layout/scripts/site.js">')[0]
+    shell = pages["statistik.html"].split('<script src="layout/scripts/site.js')[0]
     shell = re.sub(r'<link rel="stylesheet".+?>\s*', '', shell)
     shell = shell.replace('</head>', '<style>\n' + css + '\n</style>\n</head>')
     shell = re.sub(r'<main id="indhold">.*?</main>', '<main id="indhold"></main>', shell, flags=re.S)

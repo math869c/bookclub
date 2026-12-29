@@ -18,6 +18,15 @@ from club_stats import DEFAULT_REVIEWERS, MAX_POINTS, get_reviews, snapshot
 ROOT = Path(__file__).resolve().parent
 TEMPLATES = ROOT / "templates"
 DATA = ROOT / "data"
+LAYOUT = ROOT / "layout"
+STAT_PAGES = {"statistik.html": "Om bøgerne", "statistik-laesere.html": "Mellem læserne"}
+
+
+def asset(path):
+    """Refresh cached styles and scripts when their contents change."""
+    version = sha256((LAYOUT / path).read_bytes()).hexdigest()[:12]
+    return f"layout/{path}?v={version}"
+
 # Keep the original URLs, including their capitalisation, for existing bookmarks.
 FAVOURITES = dict(zip(DEFAULT_REVIEWERS, (
     "nikolajs_yndlings.html", "Tokes_yndlings.html", "Marius_yndlings.html",
@@ -107,8 +116,11 @@ def navigation(path, root, members):
 
     def submenu(kind, title, prefix):
         active = " active" if path.startswith(prefix) else ""
-        links = [item("books/de_bedste.html", "Bedst bedømte")] if kind == "favourite" else []
-        links.extend(item(m[kind], name) for name, m in members.items())
+        if kind == "stats":
+            links = [item(href, label) for href, label in STAT_PAGES.items()]
+        else:
+            links = [item("books/de_bedste.html", "Bedst bedømte")] if kind == "favourite" else []
+            links.extend(item(m[kind], name) for name, m in members.items())
         return (f'<li class="has-submenu{active}">\n'
                 f'  <button type="button" class="submenu-toggle" aria-expanded="false" '
                 f'aria-controls="menu-{kind}">{title}</button>\n'
@@ -119,17 +131,19 @@ def navigation(path, root, members):
         item("index.html", "Forside"), item("books.html", "Vores bøger"),
         submenu("favourite", "Yndlingsbøger", "books/"),
         submenu("chosen", "Bøger valgt af", "personer/"),
-        item("statistik.html", "Statistik"),
+        submenu("stats", "Statistik", "statistik"),
     ]), "        ")
 
 
 def page(path, title, body, members, script=""):
     root = "../" if "/" in path else ""
-    stylesheet = '<link rel="stylesheet" href="layout/styles/statistik.css">' if path == "statistik.html" else ""
+    stylesheet = f'<link rel="stylesheet" href="{asset("styles/statistik.css")}">' if path in STAT_PAGES else ""
+    extra_script = asset(f"scripts/{script}.js") if script else ""
     return template("page.html", root=root, body=indent(body, "    "),
+                    layout_css=asset("styles/layout.css"), site_js=asset("scripts/site.js"),
                     page_title=escape(title + " · Bogklubben" if title else "Bogklubben"),
                     navigation=navigation(path, root, members), extra_head=stylesheet,
-                    scripts=f'<script src="{root}layout/scripts/{script}.js"></script>' if script else "") + "\n"
+                    scripts=f'<script src="{root}{extra_script}"></script>' if script else "") + "\n"
 
 
 def possessive(name):
@@ -278,11 +292,21 @@ def build(single=False):
     for book in all_books:
         pages["books_html/" + book["html_link"]] = detail(book, members)
 
-    stats = snapshot(books, members)
-    payload = json.dumps(stats, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
-    body = template("statistik.html", data=payload, count=len(stats["books"]), people=len(stats["people"]),
-                    ratings=stats["club"]["count"], average=number(stats["club"]["mean"], 2) if ranked else "–")
-    pages["statistik.html"] = page("statistik.html", "Statistik", body, members, "statistik")
+    reference_file = DATA / "goodreads.json"
+    references = json.loads(reference_file.read_text(encoding="utf-8")) if reference_file.exists() else {}
+    stats = snapshot(books, members, references)
+    for path, label in STAT_PAGES.items():
+        is_books = path == "statistik.html"
+        keys = ("map", "selectors") if is_books else ("pairs", "differences", "goodreadsPairs")
+        subset = {key: stats[key] for key in ("books", "people", "max", "club", *keys)}
+        payload = json.dumps(subset, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
+        section = template("statistik-boeger.html" if is_books else "statistik-laesere.html")
+        body = template("statistik.html", data=payload, section=section,
+                        books_active='aria-current="page"' if is_books else "",
+                        readers_active="" if is_books else 'aria-current="page"',
+                        count=len(stats["books"]), people=len(stats["people"]),
+                        ratings=stats["club"]["count"], average=number(stats["club"]["mean"], 2) if ranked else "–")
+        pages[path] = page(path, f"Statistik · {label}", body, members, "statistik")
 
     # Prepare the whole set before writing. Retire only old pages marked as ours.
     if len({s.casefold() for s in pages}) != len(pages):
@@ -308,7 +332,8 @@ def watch(single=False):
     print("Gem en ændring i data/ eller templates/ og opdatér browseren. Afslut med Ctrl+C.", flush=True)
     previous = None
     while True:
-        files = [*DATA.glob("*.json"), *TEMPLATES.glob("*.html"), *(ROOT / "images").rglob("*.*")]
+        files = [*DATA.glob("*.json"), *TEMPLATES.glob("*.*"), *LAYOUT.glob("styles/*.css"),
+                 *LAYOUT.glob("scripts/*.js"), *(ROOT / "images").rglob("*.*")]
         state = {p: p.stat().st_mtime_ns for p in files if p.is_file()}
         if previous != state:
             try:

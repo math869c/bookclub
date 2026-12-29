@@ -1,0 +1,81 @@
+      <p class="center" id="too-few" hidden>Vi viser graferne, når mindst to læsere har bedømt samme bog.</p>
+      <section class="sheet atlas" id="book-map" aria-labelledby="map-title">
+        <div class="chart-head">
+          <div>
+            <h2 id="map-title">Et sikkert valg eller et sats?</h2>
+            <p class="note">Vælg et felt for at se top 3, eller tryk på en prik for at se bogen.</p>
+          </div>
+          <select id="locate" aria-label="Find en bog i grafen"><option value="">Find en bog</option></select>
+        </div>
+        <div class="map-layout">
+          <figure>
+            <div id="map-plot" role="group" aria-label="Bøger efter gennemsnit og standardafvigelse">
+              <span class="axis-x">Gennemsnit (point)</span>
+              <span class="axis-y">Standardafvigelse</span>
+              <button type="button" class="region" data-group="risks">Risikable valg</button>
+              <button type="button" class="region" data-group="chances">Chancen værd</button>
+              <button type="button" class="region" data-group="misses">Fælles skuffelser</button>
+              <button type="button" class="region" data-group="winners">Sikre vindere</button>
+              <button type="button" class="region" data-group="middle" aria-label="Midt i feltet"></button>
+              <div id="map-hint" hidden></div>
+            </div>
+            <figcaption class="map-key">
+              <button type="button" data-group="middle">Midt i feltet</button>
+              <span class="note" id="cutoffs"></span>
+            </figcaption>
+          </figure>
+          <div class="map-side" aria-live="polite" aria-atomic="true" id="map-side"></div>
+        </div>
+      </section>
+      <section id="pickers">
+        <h2 class="section-title">Hvem vælger de bedste bøger?</h2>
+        <div class="sheet pick-layout">
+          <div>
+            <h3>Hvordan tog vi imod hinandens valg?</h3>
+            <div id="pick-mode" class="switch" role="group" aria-label="Hvilke point tæller med?">
+              <button type="button" value="others" aria-pressed="true">Kun de andres point</button>
+              <button type="button" value="all" aria-pressed="false">Alles point</button>
+            </div>
+            <div id="picker-bars"></div>
+            <p class="note">Hver bog tæller lige meget. Vælg et navn for at se bøgerne.</p>
+          </div>
+          <div class="pick-detail" id="pick-detail" aria-live="polite"></div>
+        </div>
+      </section>
+      <section id="spredning">
+        <h2 class="section-title">Bøgerne, der deler os</h2>
+        <div class="sheet books-chart">
+          <div class="spread-intro">
+            <p id="spread-note" aria-live="polite"></p>
+            <select id="book-sort" aria-label="Sortér bøger">
+              <option value="sd">Størst spredning</option>
+              <option value="low">Mindst spredning</option>
+              <option value="range">Størst pointforskel</option>
+              <option value="mean">Højeste gennemsnit</option>
+            </select>
+          </div>
+          <div class="spread-grid spread-head" aria-hidden="true">
+            <span>Bog</span><span>Laveste og højeste point</span><span>Snit</span><span>Std.afv.</span><span>Forskel</span>
+          </div>
+          <div id="book-ranges"></div>
+          <button type="button" id="more-books" aria-controls="book-ranges" aria-expanded="false"></button>
+        </div>
+      </section>
+      <details class="method">
+        <summary>Sådan regner vi</summary>
+        <p>En bedømmelse er et antal point ud af 30. Hver bedømmelse tæller én gang i klubbens gennemsnit.
+          Vi springer manglende bedømmelser over og tæller først den nuværende bog med, når den er læst og bedømt.</p>
+        <p><strong>Standardafvigelsen</strong> viser, hvor meget pointene spreder sig om gennemsnittet.
+          Vi tager kvadratroden af gennemsnittet af de kvadrerede afvigelser fra snittet.
+          På en bog er <strong>forskellen</strong> afstanden mellem laveste og højeste point.</p>
+        <p>Hver prik er en bog med mindst to bedømmelser. Jo længere mod højre, jo højere snit.
+          Jo længere oppe, jo større uenighed. De stiplede linjer er medianerne for bøgernes gennemsnit og standardafvigelser.
+          På selve linjen regner vi snittet for højt og spredningen for lille.</p>
+        <p>Hver bog hører til i ét hjørne. Den kan også være <strong>midt i feltet</strong>, hvis den ligger
+          højst 1,5 point fra medianen for snit og højst 0,5 fra medianen for spredning.</p>
+        <p>Til højre står de højeste snit først, til venstre de laveste. Ved samme snit viser vi størst spredning først
+          i de øverste felter og mindst spredning først i de nederste. I midterfeltet kommer bøgerne tættest på
+          krydset først, målt i forhold til feltets bredde og højde.</p>
+        <p>For hver læser finder vi snittet af de bøger, læseren har valgt. Som udgangspunkt tæller kun de andres
+          point, så man ikke selv trækker sine valg op eller ned.</p>
+      </details>

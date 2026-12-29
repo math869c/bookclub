@@ -1,0 +1,103 @@
+      <div class="overview">
+        <section class="sheet member-chart">
+          <h2>Sådan giver vi point</h2>
+          <div class="switch" id="member-metric" role="group" aria-label="Mål for hver læser">
+            <button type="button" value="mean" aria-pressed="true">Gennemsnit</button>
+            <button type="button" value="sd" aria-pressed="false">Standardafvigelse</button>
+          </div>
+          <div id="member-bars"></div>
+          <div class="member-foot">
+            <p id="member-note" class="note" aria-live="polite"></p>
+            <label id="common-label"><input type="checkbox" id="common"> Kun de bøger, alle har bedømt</label>
+          </div>
+        </section>
+        <section class="sheet pair-chart">
+          <h2>Hvem er mest enige?</h2>
+          <div class="switch" id="pair-metric" role="group" aria-label="Mål for hvert par">
+            <button type="button" value="correlation" aria-pressed="true">Korrelation</button>
+            <button type="button" value="gap" aria-pressed="false">Pointforskel</button>
+          </div>
+          <div id="matrix"></div>
+          <p id="matrix-note" class="note" aria-live="polite"></p>
+          <p class="matrix-help">Vælg et felt for at sammenligne de to læsere.</p>
+        </section>
+      </div>
+      <section id="sammenlign" aria-labelledby="compare-title">
+        <h2 class="section-title" id="compare-title" tabindex="-1">Sammenlign to læsere</h2>
+        <div class="sheet comparison">
+          <div class="choosers">
+            <div class="chooser">
+              <div id="avatar-a"></div>
+              <select id="reader-a" aria-label="Første læser"></select>
+              <p id="summary-a"></p>
+            </div>
+            <span class="and" aria-hidden="true">og</span>
+            <div class="chooser">
+              <div id="avatar-b"></div>
+              <select id="reader-b" aria-label="Anden læser"></select>
+              <p id="summary-b"></p>
+            </div>
+          </div>
+          <div id="reference" hidden>
+            <label id="include-label"><input type="checkbox" id="include-goodreads"> Vis også Goodreads</label>
+            <span class="note" id="reference-hint">Du kan også vælge Goodreads som en af de to læsere.</span>
+          </div>
+          <div id="pair-summary" aria-live="polite" aria-atomic="true"></div>
+          <div id="pair-data">
+            <div class="plot-and-book">
+              <figure class="plot-wrap">
+                <div id="scatter" role="group" aria-label="Point på de fælles bøger"></div>
+                <figcaption class="note">Hver prik er en bog. Den stiplede linje viser, hvor de to læsere gav lige mange point.
+                  <span id="reference-key" hidden></span>
+                </figcaption>
+              </figure>
+              <div class="inspect-book">
+                <label for="pick-book">Vælg en bog i grafen eller på listen</label>
+                <select id="pick-book"></select>
+                <div id="find-book" role="group" aria-label="Udvalgte fælles bøger">
+                  <button type="button" value="widest">Størst forskel</button>
+                  <button type="button" value="nearest">Mest enige</button>
+                  <button type="button" value="favourite">Fælles favorit</button>
+                </div>
+                <div id="book-detail" aria-live="polite" aria-atomic="true"></div>
+              </div>
+            </div>
+            <details class="common-list">
+              <summary id="all-pair-label"></summary>
+              <div id="pair-list"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="outliers">
+        <h2 class="section-title">Mod strømmen</h2>
+        <div class="sheet">
+          <div class="chart-head">
+            <div>
+              <h3>Hvor var vi mest uenige med resten?</h3>
+              <p class="note">For hver bog sammenligner vi læserens point med de øvrige læseres snit.</p>
+            </div>
+            <select id="outlier-reader" aria-label="Vælg en læser til Mod strømmen"></select>
+          </div>
+          <div id="outlier-list" aria-live="polite"></div>
+        </div>
+      </section>
+      <details class="method">
+        <summary>Sådan regner vi</summary>
+        <p>En bedømmelse er et antal point ud af 30. Hver bedømmelse tæller én gang i klubbens gennemsnit.
+          Vi springer manglende bedømmelser over og tæller først den nuværende bog med, når den er læst og bedømt.</p>
+        <p><strong>Standardafvigelsen</strong> viser, hvor meget pointene spreder sig om gennemsnittet.
+          Vi tager kvadratroden af gennemsnittet af de kvadrerede afvigelser fra snittet.
+          På en bog er <strong>forskellen</strong> afstanden mellem laveste og højeste point.</p>
+        <p>For et par bruger vi kun de bøger, begge har bedømt. <strong>Pointforskel</strong> er gennemsnittet af de absolutte forskelle.
+          To læsere kan sagtens følges ad, selv om den ene konsekvent giver flere point.</p>
+        <p>En <strong>fælles favorit</strong> er en bog, hvor de to tilsammen har givet flest point.
+          Ved samme sum viser vi først den bog, de var mest enige om.</p>
+        <p><strong>Pearsons korrelation</strong> ligger mellem −1 og 1. Jo tættere på 1, desto mere følges de to læseres point ad.
+          En negativ værdi betyder, at høje point hos den ene typisk følges af lave hos den anden.
+          Vi viser en streg ved færre end tre fælles bøger, eller hvis en læser altid giver samme point.
+          Med få bøger kan én bedømmelse ændre tallet meget.</p>
+        <p>Rækken og kolonnen for Goodreads bruger det gemte gennemsnit af Goodreads-brugernes bedømmelser af hver bog. Vi ganger bogens stjerner med seks, så fem stjerner svarer til 30 point.
+          Vi bruger kun de bøger, der har en Goodreads-værdi, når vi sammenligner med Goodreads.
+          Tallene tæller aldrig med i klubbens egne bedømmelser.</p>
+      </details>

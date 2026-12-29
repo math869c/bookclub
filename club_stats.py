@@ -7,6 +7,65 @@ import re
 
 DEFAULT_REVIEWERS = ("Nikolaj", "Toke", "Marius", "Mathias", "Oliver")
 MAX_POINTS = 30
+CENTER_MEAN = 1.5
+CENTER_SD = 0.5
+
+
+def book_map(titles):
+    """Partition comparable books into quadrants. The centre is an extra, overlapping selection."""
+    ids = [i for i, b in enumerate(titles) if b["count"] >= 2]
+    if not ids:
+        return None
+    x = median(titles[i]["mean"] for i in ids)
+    y = median(titles[i]["sd"] for i in ids)
+    groups = {k: [] for k in ("winners", "chances", "risks", "misses", "middle")}
+    for i in ids:
+        b = titles[i]
+        high, steady = b["mean"] >= x, b["sd"] <= y
+        if high:
+            category = "winners" if steady else "chances"
+        else:
+            category = "misses" if steady else "risks"
+        groups[category].append(i)
+        if abs(b["mean"] - x) <= CENTER_MEAN and abs(b["sd"] - y) <= CENTER_SD:
+            groups["middle"].append(i)
+
+    def rank(category, i):
+        b = titles[i]
+        if category == "middle":
+            # Compare positions in units of the two half-widths of the centre.
+            score = ((b["mean"] - x) / CENTER_MEAN)**2 + ((b["sd"] - y) / CENTER_SD)**2
+            return score, -b["count"], -b["mean"]
+        score = -b["mean"] if category in ("winners", "chances") else b["mean"]
+        spread = b["sd"] if category in ("winners", "misses") else -b["sd"]
+        return score, spread, -b["count"]
+
+    for name, entries in groups.items():
+        entries.sort(key=lambda i: rank(name, i))
+    return {"x": x, "y": y, "dx": CENTER_MEAN, "dy": CENTER_SD, "groups": groups}
+
+
+def extra_charts(titles, members):
+    """Give each selection equal weight and compare each reader with everyone else."""
+    picks = {name: [] for name in members}
+    differences = {name: [] for name in members}
+    for i, book in enumerate(titles):
+        if book["count"] < 2:
+            continue
+        scores = book["scores"]
+        picker = book["picker"]
+        others = mean(v for name, v in scores.items() if name != picker)
+        picks[picker].append({"book": i, "others": others, "all": book["mean"]})
+        for name, score in scores.items():
+            rest = mean(v for n, v in scores.items() if n != name)
+            differences[name].append({"book": i, "rest": rest, "gap": score - rest})
+    selectors = [
+        {"name": name, "photo": members[name]["thumbnail"], "picks": rows,
+         "others": mean(r["others"] for r in rows), "all": mean(r["all"] for r in rows)}
+        for name, rows in picks.items() if rows
+    ]
+    return selectors, {n: sorted(rows, key=lambda r: -abs(r["gap"]))
+                       for n, rows in differences.items() if rows}
 
 
 def get_reviews(book):
@@ -90,17 +149,51 @@ def compare(books, a, b):
     }
 
 
-def snapshot(books, members):
-    """Build the small payload embedded in statistik.html. Never include the current book."""
+def goodreads_pairs(titles, people, pairs):
+    """Keep the five-star reference out of all club statistics and denominators."""
+    comparison = []
+    for book in titles:
+        scores = dict(book["scores"])
+        if "goodreads" in book:
+            scores["Goodreads"] = book["goodreads"]["points"]
+        comparison.append({"scores": scores})
+    if not any("goodreads" in book for book in titles):
+        return []
+    for pair in pairs:
+        a, b = pair["people"]
+        closer = {a: 0, b: 0}
+        total = 0
+        for row in pair["rows"]:
+            scores = comparison[row["book"]]["scores"]
+            if "Goodreads" in scores:
+                total += 1
+                delta = round(abs(scores[a] - scores["Goodreads"]) - abs(scores[b] - scores["Goodreads"]), 8)
+                if delta:
+                    closer[a if delta < 0 else b] += 1
+        pair["benchmark"] = {"count": total, "closer": closer, "ties": total - sum(closer.values())}
+    return [compare(comparison, p["name"], "Goodreads") for p in people]
+
+
+def snapshot(books, members, references=None):
+    """Precompute both statistics pages. Never include the current book."""
     titles = []
     for book in books:
         scores = {n: review["rating"] for n, review in book["reviews"].items()}
         if scores:
             titles.append({
-                "title": book["title"], "author": book["author"],
+                "title": book["title"], "author": book["author"], "picker": book["picked_by"],
                 "url": "books_html/" + book["html_link"], "cover": book["thumbnail"],
                 "scores": scores, **summarize(scores.values()),
             })
+            entry = (references or {}).get(book["html_link"], {})
+            stars = book.get("goodreads_rating", entry.get("stars"))
+            if stars is not None:
+                if type(stars) not in (int, float) or not 1 <= stars <= 5:
+                    raise ValueError(f'{book["title"]} skal have 1–5 stjerner på Goodreads.')
+                titles[-1]["goodreads"] = {
+                    "stars": stars, "points": round(stars * MAX_POINTS / 5, 8),
+                    "link": book.get("goodreads_url") or "",
+                }
     people = []
     for name, member in members.items():
         values = [b["scores"][name] for b in titles if name in b["scores"]]
@@ -110,7 +203,11 @@ def snapshot(books, members):
     for person in people:
         person["shared"] = summarize(b["scores"][person["name"]] for b in shared)
     pairs = [compare(titles, a["name"], b["name"]) for a, b in combinations(people, 2)]
+    references = goodreads_pairs(titles, people, pairs)
+    selectors, differences = extra_charts(titles, members)
     return {
+        "map": book_map(titles), "selectors": selectors, "differences": differences,
+        "goodreadsPairs": references,
         "books": titles, "people": people, "pairs": pairs, "max": MAX_POINTS,
         "club": summarize(r for b in titles for r in b["scores"].values()),
     }

@@ -1864,8 +1864,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1 0 auto; }
 h1, h2, h3, .heading { text-transform: none; }
 :focus-visible { outline: 3px solid #729f38; outline-offset: 3px; }
-.skip { position: absolute; top: -150px; left: 10px; padding: 12px; z-index: 10001; background: white; color: var(--ink); }
-.skip:focus { top: 10px; }
 #mainav { position: relative; z-index: 10; }
 #main-menu > li.active > :is(a, .submenu-toggle),
 #main-menu > li > :is(a, .submenu-toggle):is(:hover, :focus-visible) { color: #a4d367; }

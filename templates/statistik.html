@@ -4,108 +4,13 @@
       <h1 class="page-heading">Bogklubben i tal</h1>
       <p><span>$people læsere</span><span>$count bøger</span><span>$ratings bedømmelser</span><span>$average point i snit</span></p>
     </header>
-    <noscript>Slå JavaScript til for at se graferne og sammenligne to læsere.</noscript>
+    <nav class="stats-tabs" aria-label="Statistik">
+      <a href="statistik.html" $books_active><i class="fa fa-book" aria-hidden="true"></i>Om bøgerne</a>
+      <a href="statistik-laesere.html" $readers_active><i class="fa fa-users" aria-hidden="true"></i>Mellem læserne</a>
+    </nav>
+    <noscript>Slå JavaScript til for at se graferne.</noscript>
     <div id="charts" hidden>
-      <div class="overview">
-        <section class="sheet member-chart">
-          <h2>Sådan giver vi point</h2>
-          <div class="switch" id="member-metric" role="group" aria-label="Mål for hver læser">
-            <button type="button" value="mean" aria-pressed="true">Gennemsnit</button>
-            <button type="button" value="sd" aria-pressed="false">Standardafvigelse</button>
-          </div>
-          <div id="member-bars"></div>
-          <div class="member-foot">
-            <p id="member-note" class="note" aria-live="polite"></p>
-            <label id="common-label"><input type="checkbox" id="common"> Kun de bøger, alle har bedømt</label>
-          </div>
-        </section>
-        <section class="sheet pair-chart">
-          <h2>Hvem er mest enige?</h2>
-          <div class="switch" id="pair-metric" role="group" aria-label="Mål for hvert par">
-            <button type="button" value="correlation" aria-pressed="true">Korrelation</button>
-            <button type="button" value="gap" aria-pressed="false">Pointforskel</button>
-          </div>
-          <div id="matrix"></div>
-          <p id="matrix-note" class="note" aria-live="polite"></p>
-          <p class="matrix-help">Vælg et felt for at sammenligne de to læsere.</p>
-        </section>
-      </div>
-      <section id="sammenlign" aria-labelledby="compare-title">
-        <h2 class="section-title" id="compare-title" tabindex="-1">Sammenlign to læsere</h2>
-        <div class="sheet comparison">
-          <div class="choosers">
-            <div class="chooser">
-              <div id="avatar-a"></div>
-              <select id="reader-a" aria-label="Første læser"></select>
-              <p id="summary-a"></p>
-            </div>
-            <span class="and" aria-hidden="true">og</span>
-            <div class="chooser">
-              <div id="avatar-b"></div>
-              <select id="reader-b" aria-label="Anden læser"></select>
-              <p id="summary-b"></p>
-            </div>
-          </div>
-          <div id="pair-summary" aria-live="polite" aria-atomic="true"></div>
-          <div id="pair-data">
-            <div class="plot-and-book">
-              <figure class="plot-wrap">
-                <div id="scatter" role="group" aria-label="Point på de fælles bøger"></div>
-                <figcaption class="note">Hver prik er en bog. Den stiplede linje viser, hvor de to læsere gav lige mange point.</figcaption>
-              </figure>
-              <div class="inspect-book">
-                <label for="pick-book">Vælg en bog i grafen eller på listen</label>
-                <select id="pick-book"></select>
-                <div id="find-book" role="group" aria-label="Udvalgte fælles bøger">
-                  <button type="button" value="widest">Størst forskel</button>
-                  <button type="button" value="nearest">Mest enige</button>
-                  <button type="button" value="favourite">Fælles favorit</button>
-                </div>
-                <div id="book-detail" aria-live="polite" aria-atomic="true"></div>
-              </div>
-            </div>
-            <details class="common-list">
-              <summary id="all-pair-label"></summary>
-              <div id="pair-list"></div>
-            </details>
-          </div>
-        </div>
-      </section>
-      <section id="spredning">
-        <h2 class="section-title">Bøgerne, der deler os</h2>
-        <div class="sheet books-chart">
-          <div class="spread-intro">
-            <p id="spread-note" aria-live="polite"></p>
-            <select id="book-sort" aria-label="Sortér bøger">
-              <option value="sd">Størst spredning</option>
-              <option value="low">Mindst spredning</option>
-              <option value="range">Størst pointforskel</option>
-              <option value="mean">Højeste gennemsnit</option>
-            </select>
-          </div>
-          <div class="spread-grid spread-head" aria-hidden="true">
-            <span>Bog</span><span>Laveste og højeste point</span><span>Snit</span><span>Std.afv.</span><span>Forskel</span>
-          </div>
-          <div id="book-ranges"></div>
-          <button type="button" id="more-books" aria-controls="book-ranges" aria-expanded="false"></button>
-        </div>
-      </section>
-      <details class="method">
-        <summary>Sådan regner vi</summary>
-        <p>En bedømmelse er et antal point ud af 30. Hver bedømmelse tæller én gang i klubbens gennemsnit.
-          Vi springer manglende bedømmelser over og tæller først den nuværende bog med, når den er læst og bedømt.</p>
-        <p><strong>Standardafvigelsen</strong> viser, hvor meget pointene spreder sig om gennemsnittet.
-          Vi tager kvadratroden af gennemsnittet af de kvadrerede afvigelser fra snittet.
-          På en bog er <strong>forskellen</strong> afstanden mellem laveste og højeste point.</p>
-        <p>For et par bruger vi kun de bøger, begge har bedømt. <strong>Pointforskel</strong> er gennemsnittet af de absolutte forskelle.
-          To læsere kan sagtens følges ad, selv om den ene konsekvent giver flere point.</p>
-        <p>En <strong>fælles favorit</strong> er en bog, hvor de to tilsammen har givet flest point.
-          Ved samme sum viser vi først den bog, de var mest enige om.</p>
-        <p><strong>Pearsons korrelation</strong> ligger mellem −1 og 1. Jo tættere på 1, desto mere følges de to læseres point ad.
-          En negativ værdi betyder, at høje point hos den ene typisk følges af lave hos den anden.
-          Vi viser en streg ved færre end tre fælles bøger, eller hvis en læser altid giver samme point.
-          Med få bøger kan én bedømmelse ændre tallet meget.</p>
-      </details>
+$section
     </div>
     <p id="no-reviews" class="center" hidden>Vi mangler stadig den første bedømmelse.</p>
   </div>

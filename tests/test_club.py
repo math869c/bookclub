@@ -9,10 +9,60 @@ from pathlib import Path
 from unittest.mock import patch
 
 import generate_html as site
-from club_stats import compare, get_reviews, summarize
+from club_stats import book_map, compare, get_reviews, snapshot, summarize
 
 
 class CalculationTests(unittest.TestCase):
+    def test_quadrants_and_overlap(self):
+        data = [{"count": 3, "mean": score, "sd": sd} for score, sd in (
+            (22, 1), (12, 1), (12, 5), (22, 5), (17, 3), (18.5, 3.5), (15.5, 2.5)
+        )]
+        data.append({"count": 1, "mean": 30, "sd": 0})
+        chart = book_map(data)
+        self.assertEqual((chart["x"], chart["y"]), (17, 3))
+        groups = chart["groups"]
+        self.assertEqual(groups["winners"], [0, 4])
+        self.assertEqual(groups["misses"], [1, 6])
+        self.assertEqual(groups["risks"], [2])
+        self.assertEqual(groups["chances"], [3, 5])
+        self.assertEqual(groups["middle"], [4, 5, 6])
+        self.assertIsNone(book_map([data[-1]]))
+        self.assertIsNone(book_map([]))
+        self.assertEqual(book_map(data[:1])["groups"]["middle"], [0])
+
+    def test_no_truncation_and_rank_ties(self):
+        data = [{"count": 4, "mean": n, "sd": sd}
+                for n, sd in [(23, 1), (22, 1), (23, 0), (25, 0)] + [(10, 4)] * 4]
+        self.assertEqual(book_map(data)["groups"]["winners"], [3, 2, 0, 1])
+
+    def test_reference_is_not_a_reader(self):
+        members = {n: {"thumbnail": ""} for n in ("A", "B", "C")}
+        books = []
+        for i, ratings in enumerate(([12, 18, 30], [12, 12], [30, 18], [18])):
+            books.append({"title": str(i), "author": "Anne", "html_link": str(i) + ".html",
+                          "picked_by": "A", "thumbnail": "",
+                          "reviews": {n: {"rating": score} for n, score in zip(members, ratings)}})
+        before = snapshot(books, members)
+        self.assertEqual(before["goodreadsPairs"], [])
+        ref = {"0.html": {"stars": 4.5}, "1.html": {"stars": 2}}
+        after = snapshot(books, members, ref)
+        for field in ("map", "people", "club", "selectors", "differences"):
+            self.assertEqual(before[field], after[field])
+        self.assertEqual(after["books"][0]["goodreads"]["points"], 27)
+        self.assertEqual(after["goodreadsPairs"][0]["count"], 2)
+        self.assertIsNone(after["goodreadsPairs"][0]["correlation"])
+        self.assertEqual(after["pairs"][0]["benchmark"],
+                         {"count": 2, "closer": {"A": 0, "B": 1}, "ties": 1})
+        self.assertEqual(after["selectors"][0]["others"], (24 + 12 + 18) / 3)
+        self.assertEqual(after["selectors"][0]["all"], (20 + 12 + 24) / 3)
+        self.assertEqual(after["differences"]["A"][0]["gap"], -12)
+        books[0]["goodreads_rating"] = 4
+        self.assertEqual(snapshot(books, members, ref)["books"][0]["goodreads"]["points"], 24)
+        for value in (0, 6, "3", True):
+            books[0]["goodreads_rating"] = value
+            with self.assertRaises(ValueError):
+                snapshot(books, members)
+
     def test_population_sd(self):
         summary = summarize([1, 4, 7, 8])
         self.assertEqual(summary["mean"], 5)
@@ -63,18 +113,30 @@ class RegenerationTest(unittest.TestCase):
                     (data / "books.json").write_text(json.dumps(titles), encoding="utf-8")
                     (data / "current_book.json").write_text(json.dumps(now), encoding="utf-8")
                     site.build()
-                    page = (root / "statistik.html").read_text(encoding="utf-8")
-                    return json.loads(re.search('id="club-data" type="application/json">(.*?)</script>', page)[1])
+                    result = {}
+                    for filename in site.STAT_PAGES:
+                        page = (root / filename).read_text(encoding="utf-8")
+                        self.assertRegex(page, r'statistik\.css\?v=[0-9a-f]{12}')
+                        self.assertRegex(page, r'statistik\.js\?v=[0-9a-f]{12}')
+                        result.update(json.loads(re.search('id="club-data" type="application/json">(.*?)</script>', page)[1]))
+                    for file in root.rglob("*.html"):
+                        page = file.read_text(encoding="utf-8")
+                        self.assertIn('rel="icon"', page)
+                        self.assertNotIn('Gå til indhold', page)
+                        self.assertIn('statistik-laesere.html', page)
+                    return result
 
                 before = generate([title], [current])
                 self.assertEqual(before["club"]["count"], 2)
                 self.assertEqual(before["club"]["mean"], 15)
+                self.assertEqual(before["map"]["x"], 15)
                 self.assertNotIn("0/30", (root / "books_html/bog_b.html").read_text(encoding="utf-8"))
                 self.assertNotIn("--- Oliver ---", (root / "books_html/bog_a.html").read_text(encoding="utf-8"))
                 title.update(ratings=[30, 20], comments=["A & B", "God bog"])
                 current.update(ratings=[15, None])
                 after = generate([title, current], [])
                 self.assertEqual(after["club"]["count"], 3)
+                self.assertEqual(after["map"]["x"], 25)
                 self.assertEqual(after["pairs"][0]["gap"], 10)
                 self.assertEqual(after["pairs"][0]["count"], 1)
                 for file in ("index.html", "books.html", "books/de_bedste.html", "books/Olivers_yndlings.html",
@@ -86,7 +148,9 @@ class RegenerationTest(unittest.TestCase):
                 self.assertIn("saxo.com/dk/products/search", detail)
                 self.assertIn("15,00/30", (root / "books_html/bog_b.html").read_text(encoding="utf-8"))
                 self.assertNotIn("Bog B", (root / "books/Mathias_yndlings.html").read_text(encoding="utf-8"))
-                self.assertEqual(generate([], [])["club"]["count"], 0)
+                empty = generate([], [])
+                self.assertEqual(empty["club"]["count"], 0)
+                self.assertIsNone(empty["map"])
                 self.assertFalse((root / "books_html/bog_a.html").exists())
 
 
